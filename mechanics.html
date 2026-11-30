@@ -153,6 +153,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <li><a href="#blooming">Blooming Wilds</a></li>
         <li><a href="#bofocat">Bofocat</a></li>
         <li><a href="#sanctuary">Veiled Sanctuary</a></li>
+        <li><a href="#helixlab">Helix Laboratory</a></li>
         <li><a href="#theend">The End</a></li>
         <li><a href="#vault">Gold Vault</a></li>
         <li><a href="#multiplayer">Multiplayer</a></li>
@@ -208,6 +209,11 @@ tr:hover td{background:rgba(0,229,255,0.03);}
             <span class="m-card-icon">🎯</span>
             <div class="m-card-title">Damage Types</div>
             <p>Physical, Magic, and Ranged. Each interacts differently with enemy resistances. Mixed builds are viable but specialists deal more to their type.</p>
+          </div>
+          <div class="m-card">
+            <span class="m-card-icon">🩸</span>
+            <div class="m-card-title">Healing Limits</div>
+            <p>Some attacks cap how much you can heal yourself: each stack takes 2.5% off, up to 40 stacks. In the Ashlands, Volcanic Bombs, Ash Wraiths and Lava Golems leave stacks that refresh for 15 s, deeper the higher the zone's G. In the Helix Laboratory each mRNA Defect does the same. Another player can still heal you to full.</p>
           </div>
         </div>
       </section>
@@ -323,10 +329,10 @@ tr:hover td{background:rgba(0,229,255,0.03);}
             <tr><th>Race</th><th>Traits</th></tr>
           </thead>
           <tbody>
-            <tr><td>🦎 <b>Xu</b></td><td>Scale Plating — 12% physical damage reduction passively<br>Warrior Blood — +20% damage when below 30% HP<br>Crest Flare (E) — fear nearby enemies, 60s cooldown<br>Slow — -10% movement speed</td></tr>
+            <tr><td>🦎 <b>Xu</b></td><td>Scale Plating — 12% damage reduction passively<br>Warrior Blood — +20% damage when below 30% HP<br>Crest Flare (E) — fear nearby enemies, 60s cooldown<br>Slow — -10% movement speed</td></tr>
             <tr><td>🧑 <b>Human</b></td><td>Adaptability — +5% XP from all sources<br>Fast Learner — skill cooldowns 15% shorter<br>Any Weapon — equip any weapon regardless of class<br>Balanced — no stat penalties</td></tr>
             <tr><td>⚙️ <b>Gnome</b></td><td>Automaton — passive combat companion follows you everywhere<br>Precision — +25% skill damage<br>Tinker — 25% discount at all vendors<br>Fragile — lowest HP and defence</td></tr>
-            <tr><td>💪 <b>Ogre</b></td><td>Thick Hide — 18% physical damage reduction<br>War Chant (E) — +25% atk speed aura, 8s duration, 30s CD<br>Colossus — 1.3× larger mesh than other races<br>Slow — -15% movement speed, lowest in game</td></tr>
+            <tr><td>💪 <b>Ogre</b></td><td>Thick Hide — 18% damage reduction<br>War Chant (E) — +25% atk speed aura, 8s duration, 30s CD<br>Colossus — 1.3× larger mesh than other races<br>Slow — -15% movement speed, lowest in game</td></tr>
             <tr><td>🐴 <b>Centaur</b></td><td>Swift — +20% movement speed, fastest race, with a run speed cap of about 2.4&times; the base walk<br>Wind-Read — minimap reveal radius +50%<br>Charge — run straight 3s, next melee +200% dmg<br>No Heavy Armour — cannot equip heavy chest/legs</td></tr>
             <tr><td>🐂 <b>Minotaur</b></td><td>Natural Healer — healing skills 40% stronger<br>Earthsense — AOE heal pulse every 30s (party-wide in MP)<br>Vreth Stance (E) — 8s root: 50% DR + 30% reflect<br>Slow — -10% movement speed</td></tr>
             <tr><td>🧝 <b>Elf</b></td><td>Aether-Weaving — spells cost 20% less mana<br>Ancient Knowledge — +30% magic damage<br>Void-Sight — enemies in 8 tiles visible through walls<br>Fragile — low physical defence</td></tr>
@@ -345,13 +351,13 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <thead><tr><th>Stat</th><th>Effect</th><th>Scales</th></tr></thead>
           <tbody>
             <tr><td>⚔️ STR</td><td>+4 ATK per point</td><td>Warrior and Rogue damage</td></tr>
-            <tr><td>🛡️ DEF</td><td>+3% DEF per point. Damage reduction (%) &mdash; DEF &divide; (DEF + 180 + 10 &times; your level), capped at 80%</td><td>Armour, block stance</td></tr>
-            <tr><td>🔮 INT</td><td>+8 Max MP per point; magic weapons and damage spells scale with INT (heals are flat)</td><td>Mage and Healer skills, staves</td></tr>
+            <tr><td>🛡️ DEF</td><td>+3 DEF per point. Damage reduction (%) &mdash; DEF &divide; (DEF + 180 + 10 &times; level), capped at 80%. The level is yours, or the zone&rsquo;s if you out-level it</td><td>Armour, block stance</td></tr>
+            <tr><td>🔮 INT</td><td>+8 Max MP per point; &minus;2% skill cooldown per point (adds to Arcana&rsquo;s; together they stop at 50%); magic weapons and damage spells scale with INT (heals are flat)</td><td>Mage and Healer skills, staves</td></tr>
             <tr><td>❤️ VIT</td><td>+15 Max HP per point</td><td>Every build</td></tr>
-            <tr><td>💨 AGI</td><td>+3% SPD per point (movement and attack speed)</td><td>Rogue, Centaur, Vampire builds</td></tr>
+            <tr><td>💨 AGI</td><td>About +1% movement speed per point and a longer dodge roll (+0.4% per point, up to +30%). Attack speed comes from weapon SPD</td><td>Rogue, Centaur, Vampire builds</td></tr>
           </tbody>
         </table>
-        <p style="margin-top:1rem;"><span class="hl">Crits</span>: every hit has a <span class="gold">5%</span> chance to crit for <span class="gold">1.5×</span> damage, shown as a gold number. Crit chance talents and the <b>% CRIT</b> on gear add to the chance; crit damage talents and <b>% CRIT DMG</b> on gear add to the multiplier. Caps for everything together: <span class="gold">60%</span> chance and <span class="gold">×4</span> damage. Your character sheet (P) shows your crit chance, and its tooltip the multiplier. Rogue weapons add their own every-other-swing crit, and the <span class="hl">First-Hit Crit</span> talent still forces the first hit.</p>
+        <p style="margin-top:1rem;"><span class="hl">Crits</span>: every hit has a <span class="gold">5%</span> chance to crit for <span class="gold">1.5×</span> damage, shown in bold gold the moment it lands. Crit chance talents and the <b>% CRIT</b> on gear add to the chance; crit damage talents and <b>% CRIT DMG</b> on gear add to the multiplier. Caps for everything together: <span class="gold">60%</span> chance and <span class="gold">×4</span> damage. Your character sheet (P) shows your crit chance, and its tooltip the multiplier. Rogue weapons add their own every-other-swing crit, and the <span class="hl">First-Hit Crit</span> talent still forces the first hit.</p>
       </section>
 
       <!-- G LEVELS & POWER (a794–a799) -->
@@ -371,7 +377,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
             <tr><td>G7</td><td>60–69</td><td>The Sunken Sands (60), Vaeltharax's Lair and Rift Vale (65)</td></tr>
             <tr><td>G8</td><td>70–79</td><td>Void Citadel (70)</td></tr>
             <tr><td>G9</td><td>80–89</td><td>Wyvern Wastes and Xumen (80)</td></tr>
-            <tr><td>G10</td><td>90–99</td><td>Xulcan Prime (90), The Forge (95)</td></tr>
+            <tr><td>G10</td><td>90–99</td><td>Xulcan Prime (90), The Forge and the Helix Laboratory (95)</td></tr>
             <tr><td>G11</td><td>100+</td><td>The Necropolis, Xumen Fortress, Neon Hollow, The Convergence, The Reach, Lucidwilde, Xeron and The Veiled Sanctuary (110), <a href="#theend">The End</a> (120+)</td></tr>
           </tbody>
         </table>
@@ -410,13 +416,11 @@ tr:hover td{background:rgba(0,229,255,0.03);}
       <section id="inventory" class="reveal">
         <h2><span class="icon">🎒</span>Inventory &amp; Item Bar</h2>
         <div class="section-bar"></div>
-        <p>The inventory is a draggable, resizable, persistent panel. Open it with <span class="hl">I</span>. The default size is <b>1100×680</b>, capped at 96vw × 90vh, and the layout is saved per character.</p>
+        <p>The inventory is the Inventory tab of the management window it shares with Skills (K), Ascendancy (J), Talents (N) and Character (P). Open it with <span class="hl">I</span>; switch pages with the tabs across the top, which count what you can learn or spend.</p>
 
         <div class="mechanic-grid" style="margin-top:1.25rem;">
-          <div class="m-card"><span class="m-card-icon">🤚</span><div class="m-card-title">Draggable</div><p>Click and hold the header bar to move the panel anywhere on screen. Position is clamped — at least 50px stays visible.</p></div>
-          <div class="m-card"><span class="m-card-icon">↘️</span><div class="m-card-title">Resizable</div><p>Drag the bottom-right corner handle. Min 560×400, max viewport-bounded. Useful when you want to see the item bar underneath.</p></div>
-          <div class="m-card"><span class="m-card-icon">💾</span><div class="m-card-title">Persistent</div><p>Position + size saved to localStorage per character. Reopening keeps your layout. RESET button restores defaults.</p></div>
-          <div class="m-card"><span class="m-card-icon">🔍</span><div class="m-card-title">Sort &amp; Filter</div><p>Sort by Rarity, Type, Name, Newest or Power. Filter by Weapon, Armour, Accessory, Use, Quest. Sell Junk button sells all common items.</p></div>
+          <div class="m-card"><span class="m-card-icon">🗂️</span><div class="m-card-title">One Window</div><p>Skills, Ascendancy, Inventory, Talents and Character are tabs of one window. Skill and Ascendancy loadouts can be saved.</p></div>
+          <div class="m-card"><span class="m-card-icon">🔍</span><div class="m-card-title">Sort &amp; Filter</div><p>Sort by Rarity, Type, Name, Newest or Power. Tabs for Gear (Weapon, Armour, Accessory, Lightstone, Upgrades), Consumables, Gems, Materials and Quest. Beside a vendor, Quicksell sells gear with equal or lower Power, keeping upgrades, worn or locked gear, legendaries and supplies.</p></div>
         </div>
 
         <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Item Bar Bindings</p>
@@ -427,15 +431,15 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         </div>
 
         <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Quick Actions</p>
-        <p><b>Right-click</b> in inventory → instant equip. <b>Shift+click</b> → sell. <b>Middle-click</b> → toggle lock (locked items can't be sold or junked). <b>Hover</b> any item for tooltip with stats, its G and the level it opens at, a live comparison vs your equipped piece and the Power it would add or cost. Bag tiles mark upgrades with an arrow. Items on your item bar leave the bag, the way worn gear does.</p>
+        <p><b>Right-click</b> in inventory → instant equip. <b>Shift+click</b> → sell. <b>Middle-click</b> → toggle lock (locked items can't be sold or junked). <b>Hover</b> any item for tooltip with stats, its G and the level it opens at, a live comparison vs your equipped piece and the Power it would add or cost. Bag tiles glow green for an upgrade and pink for a downgrade, and gear you cannot use yet says what it needs in red at the top of its card. Items on your item bar leave the bag, the way worn gear does.</p>
       </section>
 
       <!-- ASCENDANCY -->
       <section id="ascendancy" class="reveal">
         <h2><span class="icon">🌟</span>Ascendancy System</h2>
         <div class="section-bar"></div>
-        <p>At <span class="gold">Level 100</span>, the level cap is reached — but your character is not done. The <b>Ascendancy System</b> unlocks power beyond the cap via <span class="hl">Ascendancy Ability Points (AA Points)</span> earned through kills and boss clears. AA abilities split into two categories: <b>universal</b> (any class) and <b>class-specific</b>. Each ability has an AA-point requirement and a point cost to slot.</p>
-        <p style="margin-top:1rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.85rem;background:rgba(255,208,96,0.06);border-left:2px solid var(--xu-gold);padding:0.6rem 0.9rem;">⚡ As of v92.48, all 9 active abilities are fully functional — including <b>Void Lord's Grasp</b>, <b>Singularity</b>, <b>Ancient Warcry</b>, <b>Salvation</b>, and <b>Titan's Blow</b>. Bind any active to <span class="hl">U</span> (or <span class="hl">Shift+U</span> for the secondary) for one-press combat use.</p>
+        <p>At <span class="gold">Level 100</span>, the level cap is reached — but your character is not done. The <b>Ascendancy System</b> unlocks power beyond the cap via <span class="hl">Ascendancy Ability Points (AA Points)</span> earned through kills and boss clears. They also buy ranks on the <b>Power Path</b>: four tracks of 500 ranks (Might for attack; Fortitude for max HP and damage reduction, which stops at 40%; Cunning for speed and gold; Arcana for MP, spell damage and cooldowns, whose cut adds to INT&rsquo;s and stops at 50% with it). AA abilities split into two categories: <b>universal</b> (any class) and <b>class-specific</b>. Each ability has an AA-point requirement and a point cost to slot.</p>
+        <p style="margin-top:1rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.85rem;background:rgba(255,208,96,0.06);border-left:2px solid var(--xu-gold);padding:0.6rem 0.9rem;">⚡ As of v92.48, all 9 active abilities are fully functional — including <b>Void Lord's Grasp</b>, <b>Singularity</b>, <b>Ancient Warcry</b>, <b>Salvation</b>, and <b>Titan's Blow</b>. Slot actives on <span class="hl">U</span>, <span class="hl">Shift+U</span>, <span class="hl">Ctrl+U</span> and <span class="hl">Alt+U</span> for one-press combat use.</p>
         <p style="margin-top:1rem;"><b>Vigg the Wise</b> floats above a turning rune circle just west of the central plaza in the <b>Sanctuary of Aelun</b> and trades Ascendancy Points for things you can hold: mech suit and skycar parts, crafting materials, potions, socket gems, socket punches and lightstones, plus a shelf of gear that turns every day. Only he sells the <b>Starseer</b> line, legendary gear for level 100 in night violet and silver, and the <b>Ascendant</b> line on his elite shelf, a full step above anything that drops at the cap. Hover an item on his shelves for its full stat card and a comparison with what you wear.</p>
         <p style="margin-top:1rem;color:var(--xu-cyan);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Universal (all classes)</p>
         <div class="mechanic-grid">
@@ -614,17 +618,17 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         </div>
 
         <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">25+ Tier-Locked Legendaries</p>
-        <p><b>Every Apex Trial boss has a full set of its own</b> at its tier's level &mdash; The Hollow Initiate (Tier I); Magmaforged Brute (Tier II); The Spore Architect (Tier III); Glaciated Sovereign (Tier IV); Wyrm-Touched Vanguard (Tier V); The Lich Sovereign (Tier VI); The Apex Conqueror (Tier VII); The Apex Conqueror (Ascendant) (Tier VIII). A clear pays two pieces of it (three with two or more modifiers or Cursed), class-weighted like every boss, plus gear for the zone you opened the trial from, gold and Apex Shards. On top of that, the shards buy a unique pool of legendaries that can ONLY be obtained from rifts and the Curator. Highlights: <b>Spore Architect's Staff</b> (T3), <b>Frostfang of the Sovereign</b> (T5), <b>Lich Sovereign's Scepter</b> (T6). The XERON tier (T8) drops with bonus shard quantity — your fastest route to top-end gear.</p>
+        <p><b>Every Apex Trial boss has a full set of its own</b> at its tier's level &mdash; The Hollow Initiate (Tier I); Magmaforged Brute (Tier II); The Spore Architect (Tier III); Glaciated Sovereign (Tier IV); Wyrm-Touched Vanguard (Tier V); The Lich Sovereign (Tier VI); The Apex Conqueror (Tier VII); The Apex Conqueror (Ascendant) (Tier VIII); and in the Helix Laboratory, Subject Zero. A clear pays two pieces of it (three with two or more modifiers or Cursed), class-weighted like every boss, plus gear for the zone you opened the trial from, gold and Apex Shards. On top of that, the shards buy a unique pool of legendaries that can ONLY be obtained from rifts and the Curator. Highlights: <b>Spore Architect's Staff</b> (T3), <b>Frostfang of the Sovereign</b> (T5), <b>Lich Sovereign's Scepter</b> (T6). The XERON tier (T8) drops with bonus shard quantity — your fastest route to top-end gear.</p>
       </section>
 
       <!-- DELVES (a861–a863) -->
       <section id="delves" class="reveal">
         <h2><span class="icon">◈</span>Delves</h2>
         <div class="section-bar"></div>
-        <p>Every combat zone holds Delves: maze dungeons behind <b>navy blue portals</b>, one in each zone, standing at a random spot. Its navy diamond only shows on the minimap once you have explored that part of the zone, so you have to find it. Walk into one and it asks before taking you in. Each Delve is a fresh maze the size of the Caves of Despair, built in one of ten wall styles matched to its zone, with its own map where the minimap is, filled in as you explore.</p>
+        <p>Every combat zone holds Delves: maze dungeons behind <b>navy blue portals</b>, one in each zone, standing at a random spot. Its navy diamond only shows on the minimap once you have explored that part of the zone, so you have to find it. Walk into one and it asks before taking you in. Each Delve is a fresh maze the size of the Caves of Despair, built in one of eleven wall styles matched to its zone, with its own map where the minimap is, filled in as you explore.</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🔒</span><div class="m-card-title">The Sealed Chamber</div><p>Kill half of the creatures inside to break the seal on the boss chamber, then beat the boss. Clearing a Delve closes it, and a new one opens in the zone about a minute later.</p></div>
-          <div class="m-card"><span class="m-card-icon">👾</span><div class="m-card-title">40 Creatures, 10 Bosses</div><p>Four creatures live only in each wall style, each with a signature move, and each Delve draws three of them. Packs wake when you come near and find their way to you through the maze. Ten bosses, one per wall style, each with three moves and three phases.</p></div>
+          <div class="m-card"><span class="m-card-icon">👾</span><div class="m-card-title">45 Creatures, 11 Bosses</div><p>Four creatures live only in each wall style (five in the Helix Laboratory&rsquo;s Gene Vaults), each with a signature move, and each Delve draws three of them. Packs wake when you come near and find their way to you through the maze. Eleven bosses, one per wall style, each with three moves (the Curator of Strands has four) and three phases.</p></div>
           <div class="m-card"><span class="m-card-icon">🎁</span><div class="m-card-title">5 Delve Sets</div><p>Circuitbound Array, the Deepwarden Kit, Sunroot Regalia, Rimegrave Vestments and Starcinder Panoply, with bonuses at 2, 4 and 6 pieces, in every G from 1 to 11. Creatures drop gear of the zone's level with a chance at a set piece (elites far more often); the boss drops two or three set pieces, two more pieces of zone gear, gems and gold.</p></div>
           <div class="m-card"><span class="m-card-icon">🚪</span><div class="m-card-title">Leaving</div><p>The green exit portal and the LEAVE DELVE button both ask first and say how much loot is still on the floor: <span class="hl">F</span> or <span class="hl">Enter</span> leaves, <span class="hl">Esc</span> stays. If you leave or fall before the boss is beaten, the portal stays, but the Delve starts over when you come back.</p></div>
         </div>
@@ -730,11 +734,24 @@ tr:hover td{background:rgba(0,229,255,0.03);}
       <section id="theend" class="reveal">
         <h2><span class="icon">🌀</span>The End</h2>
         <div class="section-bar"></div>
-        <p>Beat the <b>Keeper of the End</b> in The Reach and it leaves a way onward: <b>THE END</b>, a level 120+ zone with no edge. Every visit builds a new world from every land in the game, stitched together and stretching for as far as you care to walk. Creatures start at level 120 and grow a level stronger every 160 tiles you walk out from the first Gate, and they never stop coming. In a multiplayer game everyone who steps through walks the same End and fights the same creatures and bosses.</p>
+        <p>Beat the <b>Keeper of the End</b> in The Reach and it leaves a way onward: <b>THE END</b>, a level 120+ zone with no edge. Every visit builds a new world from 27 lands, one for every zone, stitched together and stretching for as far as you care to walk. Creatures start at level 120 and grow a level stronger every 160 tiles you walk out from the first Gate, and they never stop coming. In a multiplayer game everyone who steps through walks the same End and fights the same creatures and bosses.</p>
         <div class="mechanic-grid">
-          <div class="m-card"><span class="m-card-icon">👁️</span><div class="m-card-title">Six Bosses</div><p>The Last Star, the Worldeater, the Unwritten, the Clockless King, the Mother of Endings and the Entropy Engine arrive without warning, from 6,000,000 HP up, stronger the farther you go. Each has attacks no other boss has, and its own way to reach you when the land stops it: a marked circle shows where it will land.</p></div>
+          <div class="m-card"><span class="m-card-icon">👁️</span><div class="m-card-title">Eleven Bosses</div><p>The Last Star, the Worldeater, the Unwritten, the Clockless King, the Mother of Endings, the Entropy Engine, the Null Regent, the Chrome Seraph, the Codon Hydra, the Obsidian Engine and the Last Archon arrive without warning, from about 6,000,000 HP up, stronger the farther you go. Each has attacks no other boss has, and its own way to reach you when the land stops it: a marked circle shows where it will land.</p></div>
           <div class="m-card"><span class="m-card-icon">⚔️</span><div class="m-card-title">Endwrought &amp; Endborn</div><p>The creatures drop Endwrought gear and the bosses drop Endborn gear, both worn at level 100.</p></div>
           <div class="m-card"><span class="m-card-icon">🏠</span><div class="m-card-title">Gates Home</div><p>Gates home to the XU Outpost stand where you arrive and across the land beyond, and the tracker at the top of the screen points to the nearest one.</p></div>
+        </div>
+      </section>
+
+      <!-- HELIX LABORATORY (a893-a905) -->
+      <section id="helixlab" class="reveal">
+        <h2><span class="icon">🧬</span>The Helix Laboratory</h2>
+        <div class="section-bar"></div>
+        <p>A G10 zone for level 95 and up, off the east road in <b>Xulcan Prime</b> (by portal or Roamer cab). An excavation yard of pterodactyls opens onto four wards held by Xu geneticists, walking beige computers and lab enforcers.</p>
+        <div class="mechanic-grid">
+          <div class="m-card"><span class="m-card-icon">🧪</span><div class="m-card-title">mRNA Defects</div><p>Every minute inside writes an mRNA Defect into you, and a specimen dying near you can write another. Each one takes 2.5% off the most you can heal yourself, up to 40. Another player can still heal you to full, and leaving the lab clears them.</p></div>
+          <div class="m-card"><span class="m-card-icon">🔒</span><div class="m-card-title">Interlocks</div><p>The ward gates open only to the exposed: 10 Defects for the computer repair shop, 15 for species containment and 25 for the DNA observation chamber.</p></div>
+          <div class="m-card"><span class="m-card-icon">🧬</span><div class="m-card-title">The Helix Comparator</div><p>20,000,000 HP in four forms: a DNA ladder, a locking face, an AI brain behind two waves of defenders and a black-hole heart. It walks, blinks and flanks, and its Reality Tear rips your own screen open. A clear pays like a zone boss, with 2-3 set pieces.</p></div>
+          <div class="m-card"><span class="m-card-icon">🌀</span><div class="m-card-title">Apex &amp; Delve</div><p>Its own Apex Trial, level 95-108, under <b>Subject Zero</b>, and its own Delve, the <b>Gene Vaults</b>, with five creatures of their own and <b>The Curator of Strands</b>, which drops the Circuitbound Array.</p></div>
         </div>
       </section>
 
@@ -762,7 +779,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🔁</span><div class="m-card-title">The Host Can Leave</div><p>If the host quits or crashes, the game passes to the next player and carries on &mdash; the world keeps running for everyone still in it.</p></div>
           <div class="m-card"><span class="m-card-icon">📶</span><div class="m-card-title">Drop &amp; Rejoin</div><p>If your connection blips, you rejoin the same session automatically. Playing solo, your world waits for you for 90 seconds. If the session is gone (the server restarted), the game quietly opens a new one and you keep playing where you stand.</p></div>
           <div class="m-card"><span class="m-card-icon">🔗</span><div class="m-card-title">Persistent Enemies</div><p>Every combat zone is live on the server from the moment a game is created. Enter any zone and its creatures are already there. A slain creature returns 5 minutes later. Any player can wake a zone boss, and a slain boss returns after 5 minutes.</p></div>
-          <div class="m-card"><span class="m-card-icon">📦</span><div class="m-card-title">Loot, Gold &amp; XP</div><p>Loot and gold go to the player who lands the kill. <b>XP is shared</b> with party members in the same zone.</p></div>
+          <div class="m-card"><span class="m-card-icon">📦</span><div class="m-card-title">Loot, Gold &amp; XP</div><p>Loot is personal: everyone who helped kill a creature, rare or bounty rolls their own drops, which only they see. Everyone who helps kill a zone boss gets the full reward. <b>XP is shared</b> with party members in the same zone.</p></div>
           <div class="m-card"><span class="m-card-icon">💬</span><div class="m-card-title">Party Frames</div><p>See all party members' HP and MP bars, current zone, and downed status in real time. Trade items via the trade window (Y key, near another player).</p></div>
         </div>
 
@@ -888,12 +905,12 @@ tr:hover td{background:rgba(0,229,255,0.03);}
       <section id="achievements" class="reveal">
         <h2><span class="icon">🏆</span>Achievements &amp; Titles</h2>
         <div class="section-bar"></div>
-        <p><b>139 achievements</b> in fourteen groups, remade for the game as it is today. <b>55 of them</b> grant a <b>Title</b> you can wear under your name. Press <span class="hl">Y</span> to see them all, with your progress on each.</p>
+        <p><b>144 achievements</b> in fourteen groups, remade for the game as it is today. <b>55 of them</b> grant a <b>Title</b> you can wear under your name. Press <span class="hl">Y</span> to see them all, with your progress on each.</p>
 
         <div class="mechanic-grid" style="margin-top:1.5rem;">
           <div class="m-card"><span class="m-card-icon">⚔️</span><div class="m-card-title">Combat</div><p>Kill 1 → 100 → 1,000 → 10,000 → 50,000 → 100,000 enemies, from "the Soldier" to "Empire Slayer". Boss tallies at 1, 100 and 500.</p></div>
           <div class="m-card"><span class="m-card-icon">👑</span><div class="m-card-title">Zone Bosses</div><p>One achievement for the boss of each of the 26 combat zones, from the Serpent Titan to the Keeper of the End. Beat them all for "the Throne Breaker".</p></div>
-          <div class="m-card"><span class="m-card-icon">🕳️</span><div class="m-card-title">Convergence &amp; The End</div><p>Each of the six Convergence depth bosses, and each of the six bosses of The End. All six of The End makes you "Ender of Endings".</p></div>
+          <div class="m-card"><span class="m-card-icon">🕳️</span><div class="m-card-title">Convergence &amp; The End</div><p>Each of the six Convergence depth bosses, and each of the eleven bosses of The End. All eleven of The End makes you "Ender of Endings".</p></div>
           <div class="m-card"><span class="m-card-icon">🌍</span><div class="m-card-title">World Bosses &amp; Rares</div><p>Help bring down each of the seven world bosses, and hunt each of the six rare creatures. "World Boss Hunter" and "the Big Game Hunter" for all of them.</p></div>
           <div class="m-card"><span class="m-card-icon">🕯️</span><div class="m-card-title">Delves &amp; Apex Trials</div><p>Clear 1, 25 and 100 Delves, clear one at G3, G6, G9 and G11, and beat all ten Delve bosses. Apex Trials: tiers III to VIII, Cursed, Flawless and the Curator's forge.</p></div>
           <div class="m-card"><span class="m-card-icon">🤖</span><div class="m-card-title">Mechs &amp; Skycars</div><p>Own a skycar, then all four ("Fleet Admiral"). Own a mech, then all four. Kill 100 and 2,000 enemies while piloting one.</p></div>

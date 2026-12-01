@@ -509,7 +509,7 @@ footer{padding:3rem 2rem;background:var(--bg);border-top:1px solid rgba(57,255,1
         </div>
       </div>
       <div class="rc-traits">
-        <div class="rc-trait"><span class="rct-icon">PASSIVE</span><div class="rct-body"><div class="rct-name">Blood Drain</div><div class="rct-desc">Melee hits drain 5% of their damage. LIFE heals you and hits 25% softer; MANA restores mana and hits 50% harder.</div></div></div>
+        <div class="rc-trait"><span class="rct-icon">PASSIVE</span><div class="rct-body"><div class="rct-name">Blood Drain</div><div class="rct-desc">Melee hits drain their damage: LIFE heals you for 0.5% of it and hits 25% softer; MANA restores 5% of it as mana and hits 50% harder.</div></div></div>
         <div class="rc-trait"><span class="rct-icon">PASSIVE</span><div class="rct-body"><div class="rct-name">Supernatural Speed</div><div class="rct-desc">+10% movement speed.</div></div></div>
         <div class="rc-trait t-active"><span class="rct-icon">ACTIVE &middot; E</span><div class="rct-body"><div class="rct-name">Drain</div><div class="rct-desc">Switch your Blood Drain between LIFE and MANA.</div></div></div>
         <div class="rc-trait"><span class="rct-icon">PASSIVE</span><div class="rct-body"><div class="rct-name">Night Sense</div><div class="rct-desc">Minimap reveal +50% in dark zones.</div></div></div>
@@ -761,6 +761,34 @@ document.querySelectorAll('.fc,.rc').forEach((el,i)=>{el.style.transitionDelay=(
 // ── PATCH NOTES — mirrors in-game CHANGELOG ──
 // Categories: 'major' (cyan accent), 'content' (green, default), 'fix' (orange)
 const PATCH_NOTES = [
+  {ver:"v95.1-a929", date:"Dec 2026", cat:'major', title:"Arachnid on its feet",
+   notes:[
+     "The Arachnid Siege Tank in Xua Command stands on its legs. Its knees bent the wrong way, so the lower legs folded back up over its shell and it looked like a spider on its back. The legs now reach out and come down to the floor."
+   ]},
+  {ver:"v95.1-a928", date:"Dec 2026", cat:'major', title:"Xu boss loot in line",
+   notes:[
+     "The Watchful Eye in Xua and Kal’Draxon in Xua Command no longer burst into a pile of loot. They rolled their set six and eight times (about 18 and 24 items a kill); they now drop like every other boss of level 90 and up: two or three pieces of their set, two Boss Cores and the usual gems. The Eden Protocol’s and the Crimson Sprawl’s bosses already dropped two or three pieces and are unchanged."
+   ]},
+  {ver:"v95.1-a927", date:"Dec 2026", cat:'major', title:"Honest lifesteal talents",
+   notes:[
+     "Four talents no longer promise things they never did. Sanguine (crits heal double), Blood Frenzy (lifesteal for 4 seconds per kill), Crimson God (overkill becomes a shield) and Symbiosis (lifesteal restores mana) now describe only what they really give."
+   ]},
+  {ver:"v95.1-a926", date:"Dec 2026", cat:'major', title:"Lifesteal rebalance",
+   notes:[
+     "Lifesteal no longer makes you immortal. Every heal-on-hit was healing a full health bar in one or two swings, because it pays a share of your damage and your damage is many times your health.",
+     "Lifesteal talents now work as their descriptions say: within a branch only your best node counts. Before, a full Bloodlust branch gave 54% instead of the 25% it promised, and a full Blood Magic branch 85% instead of 35%.",
+     "All healing from hits is 90% lower: talent lifesteal (Bloodlust, Blood Magic, Emperor, Heavenly Conduit, Apotheosis, Life Link), Attunement on awakened jewellery (now 0.25% per piece), and the vampire’s Blood Drain (0.5% of melee damage as health; mana mode is unchanged).",
+     "Together, healing from hits can restore at most 3% of your max health per second. It keeps you going in a fight without out-healing a pack or a boss."
+   ]},
+  {ver:"v95.1-a925", date:"Dec 2026", cat:'major', title:"Glowing footsteps fixed",
+   notes:[
+     "Raid boots that light up your footsteps (the Eden Protocol’s and the Crimson Sprawl’s, and Xua Command’s Thruster Treads) no longer leave a trail of glowing dots behind you outside the Xu zones. Those footprints only faded inside Xu’s own zones, so in the Outpost and everywhere else every step left a dot on the ground for good. Now they fade wherever you walk."
+   ]},
+  {ver:"v95.1-a924", date:"Dec 2026", cat:'major', title:"Xua Command lighting fixes",
+   notes:[
+     "Xua Command’s walls no longer flicker: their glow dropped to a fifth of its strength on random frames, so the whole fortress blinked every few seconds. It now glows steadily.",
+     "Xua Command no longer blows out white around you. It was missing from the lists that tone down the screen glow and the lightstone in enclosed zones, so the neon walls and the raid gates turned to white glare. Both now sit at the Helix Lab’s indoor levels."
+   ]},
   {ver:"v95.1-a923", date:"Nov 2026", cat:'major', title:"The Crimson Sprawl",
    notes:[
      "A second raid: THE CRIMSON SPRAWL, the undercity of Xua, built for a party of four. Its blast gate stands in Xua Command’s arrival bay, across from the Eden Protocol’s. 480 by 480: one great maze of districts walled by megastructures, with factory floors of pipe walls, smokestacks, gas tanks and sludge canals. Seven districts: the Foundry, the Sludgeworks, the Neon Mile, the Habs, the Refinery, the Skyport and the Core. Under a red sky choked with smog, flying cars stream between the towers, cargo haulers lumber overhead and patrol drones sweep the streets with searchlights.",

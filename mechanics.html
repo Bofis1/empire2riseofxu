@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bofis1.github.io/empire2riseofxu/roxthumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Cinzel:wght@400;600;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root {
   --xu-black:#020408;--xu-deep:#060d18;--xu-navy:#0a1628;
@@ -24,22 +24,22 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--xu-black);color:var(--xu-text);font-family:'Rajdhani',sans-serif;font-size:17px;line-height:1.75;overflow-x:hidden;}
+body{background:var(--xu-black);color:var(--xu-text);font-family:'Jost',sans-serif;font-size:17px;line-height:1.75;overflow-x:hidden;}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:64px;background:rgba(2,4,8,0.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,229,255,0.08);}
-.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.1rem;letter-spacing:0.15em;color:var(--xu-cyan);text-decoration:none;text-shadow:var(--glow-cyan);}
+.nav-logo{font-family:'Jost',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.15em;color:var(--xu-cyan);text-decoration:none;text-shadow:var(--glow-cyan);}
 .nav-logo span{color:var(--xu-gold);}
 .nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{font-family:'Share Tech Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a{font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
 .nav-links a:hover,.nav-links a.active{color:var(--xu-cyan);}
-.nav-play-btn{font-family:'Orbitron',monospace;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--xu-black);background:var(--xu-cyan);border:none;padding:0.55rem 1.4rem;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
+.nav-play-btn{font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--xu-black);background:var(--xu-cyan);border:none;padding:0.55rem 1.4rem;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
 .nav-play-btn:hover{background:var(--xu-gold);}
 
 .page-hero{padding:8rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
 .page-hero::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--xu-cyan),transparent);}
 .page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
-.eyebrow{font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.4em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.75rem;}
-.page-title{font-family:'Cinzel',serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);color:#fff;letter-spacing:0.05em;}
+.eyebrow{font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.4em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.75rem;}
+.page-title{font-family:'Jost',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);color:#fff;letter-spacing:0.05em;}
 .page-title span{color:var(--xu-gold);}
 
 main{max-width:1100px;margin:0 auto;padding:4rem 2rem 6rem;}
@@ -48,16 +48,16 @@ main{max-width:1100px;margin:0 auto;padding:4rem 2rem 6rem;}
 .layout{display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:start;}
 @media(max-width:768px){.layout{grid-template-columns:1fr;}}
 .toc{position:sticky;top:80px;}
-.toc-title{font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.25em;color:var(--xu-dim);text-transform:uppercase;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(0,229,255,0.12);}
+.toc-title{font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.25em;color:var(--xu-dim);text-transform:uppercase;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(0,229,255,0.12);}
 .toc ul{list-style:none;}
 .toc li{margin:0.25rem 0;}
-.toc a{font-family:'Share Tech Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:var(--xu-dim);text-decoration:none;transition:color 0.2s;display:block;padding:0.3rem 0.5rem;border-left:2px solid transparent;}
+.toc a{font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.08em;color:var(--xu-dim);text-decoration:none;transition:color 0.2s;display:block;padding:0.3rem 0.5rem;border-left:2px solid transparent;}
 .toc a:hover{color:var(--xu-cyan);border-left-color:var(--xu-cyan);}
 .toc a.active{color:var(--xu-cyan);border-left-color:var(--xu-cyan);}
 
 /* Content */
 .content section{margin-bottom:4rem;}
-.content h2{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
+.content h2{font-family:'Jost',sans-serif;font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
 .content h2 .icon{font-size:1.4rem;}
 .section-bar{height:2px;background:linear-gradient(to right,var(--xu-cyan),transparent);margin-bottom:1.5rem;}
 .content p{color:var(--xu-dim);font-size:1.02rem;margin-bottom:1rem;line-height:1.75;}
@@ -71,22 +71,22 @@ main{max-width:1100px;margin:0 auto;padding:4rem 2rem 6rem;}
 .m-card{background:var(--xu-deep);border:1px solid rgba(0,229,255,0.1);padding:1.5rem;transition:border-color 0.25s;}
 .m-card:hover{border-color:rgba(0,229,255,0.3);}
 .m-card-icon{font-size:1.8rem;margin-bottom:0.75rem;display:block;}
-.m-card-title{font-family:'Orbitron',monospace;font-size:0.78rem;font-weight:700;color:var(--xu-cyan);letter-spacing:0.08em;margin-bottom:0.5rem;}
+.m-card-title{font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:700;color:var(--xu-cyan);letter-spacing:0.08em;margin-bottom:0.5rem;}
 .m-card p{font-size:0.88rem;color:var(--xu-dim);margin:0;}
 
 /* Stat table */
 table{width:100%;border-collapse:collapse;margin-top:1.5rem;}
 thead tr{background:rgba(0,229,255,0.08);}
-th{font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--xu-cyan);text-align:left;padding:0.75rem 1rem;text-transform:uppercase;border-bottom:1px solid rgba(0,229,255,0.15);}
+th{font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:var(--xu-cyan);text-align:left;padding:0.75rem 1rem;text-transform:uppercase;border-bottom:1px solid rgba(0,229,255,0.15);}
 td{font-size:0.92rem;padding:0.75rem 1rem;border-bottom:1px solid rgba(255,255,255,0.04);}
 td:first-child{color:#fff;font-weight:600;}
 tr:hover td{background:rgba(0,229,255,0.03);}
 
 /* Class sections */
 .class-block{background:var(--xu-deep);border:1px solid rgba(255,255,255,0.05);padding:2rem;margin-bottom:1.5rem;}
-.class-title{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
+.class-title{font-family:'Jost',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
 .class-skills{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;}
-.skill-chip{font-family:'Share Tech Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--xu-black);background:var(--xu-cyan);padding:0.3rem 0.75rem;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+.skill-chip{font-family:'Jost',sans-serif;font-size:0.68rem;letter-spacing:0.08em;color:var(--xu-black);background:var(--xu-cyan);padding:0.3rem 0.75rem;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
 .skill-chip.gold{background:var(--xu-gold);}
 .skill-chip.red{background:var(--xu-red);}
 .skill-chip.purple{background:var(--xu-purple);color:#fff;}
@@ -95,8 +95,8 @@ tr:hover td{background:rgba(0,229,255,0.03);}
 .combo-visual{display:flex;gap:0.5rem;margin-top:1.5rem;align-items:center;}
 .combo-step{flex:1;text-align:center;padding:1rem 0.5rem;background:var(--xu-deep);border:1px solid rgba(255,255,255,0.05);transition:all 0.2s;}
 .combo-step:hover{border-color:var(--xu-cyan);transform:translateY(-2px);}
-.combo-num{font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:900;color:var(--xu-cyan);}
-.combo-label{font-family:'Share Tech Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;color:var(--xu-dim);}
+.combo-num{font-family:'Jost',sans-serif;font-size:1.6rem;font-weight:900;color:var(--xu-cyan);}
+.combo-label{font-family:'Jost',sans-serif;font-size:0.6rem;letter-spacing:0.15em;color:var(--xu-dim);}
 .combo-arrow{color:var(--xu-dim);font-size:1.2rem;}
 
 /* Race comparison */
@@ -114,7 +114,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
 </style>
 <style id="eden-css">.eden-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));justify-content:center;gap:10px;margin:16px 0}.eden-vids figure{margin:0;background:#000;border:1px solid rgba(157,255,74,.28);border-radius:10px;overflow:hidden;text-align:center}.eden-vids video{display:block;width:100%;aspect-ratio:1}.eden-vids figcaption{font-size:.72rem;line-height:1.35;padding:6px;color:#d8ffc0}</style>
 <style id="xua-gal-css">.xua-gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 6px}.xua-gal figure{margin:0;background:rgba(4,20,10,.7);border:1px solid rgba(61,255,142,.28);border-radius:10px;overflow:hidden}.xua-gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.xua-gal figcaption{font-size:.8rem;line-height:1.45;padding:8px 10px;color:#bfe8cf}.xua-wide{display:block;width:100%;border-radius:12px;border:1px solid rgba(61,255,142,.3);margin:14px 0}</style>
-<style id="rox-brand">/* a968 Rise of Xu */ .hero-logo{-webkit-mask-image:none!important;mask-image:none!important;width:min(820px,94vw)!important} .ft-logo-img{box-shadow:none!important;border-radius:0!important;mix-blend-mode:normal!important;height:110px!important} .nav-logo-img{mix-blend-mode:normal!important;border-radius:4px!important} .hero-emblem{mix-blend-mode:normal!important;width:min(400px,78vw)!important}</style>
+<style id="rox-brand">/* a968 Rise of Xu */ .hero-logo{-webkit-mask-image:none!important;mask-image:none!important;width:min(820px,94vw)!important} .ft-logo-img{box-shadow:none!important;border-radius:0!important;mix-blend-mode:normal!important;height:110px!important} .nav-logo-img{mix-blend-mode:normal!important;border-radius:4px!important} .hero-emblem{mix-blend-mode:normal!important;width:min(400px,78vw)!important} #hero{padding:84px 0 40px;box-sizing:border-box}</style>
 </head>
 <body>
 
@@ -186,7 +186,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <div class="section-bar"></div>
         <p>Rise of Xu uses <b>real-time point-and-click combat</b>. Left-click attacks toward the mouse cursor, and holding down deals a continuous stream of auto-attacks. All combat is skill-expression — knowing when to commit, when to dodge, and when to parry separates survivors from corpses.</p>
 
-        <h3 style="color:var(--xu-gold);font-family:'Orbitron',monospace;font-size:0.85rem;letter-spacing:0.1em;margin:1.5rem 0 0.75rem;text-transform:uppercase;">Combo Multiplier</h3>
+        <h3 style="color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.85rem;letter-spacing:0.1em;margin:1.5rem 0 0.75rem;text-transform:uppercase;">Combo Multiplier</h3>
         <p>Land hits in quick succession to build a combo. At 3 hits you deal +15% damage, at 6 +30% and at 10 +50% (with a screen shake). Stop hitting for a moment and the combo fades.</p>
         <div class="combo-visual">
           <div class="combo-step"><div class="combo-num">x1</div><div class="combo-label">Default</div></div>
@@ -433,14 +433,14 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🔍</span><div class="m-card-title">Sort &amp; Filter</div><p>Sort by Rarity, Type, Name, Newest or Power. Tabs for Gear (Weapon, Armour, Accessory, Lightstone, Upgrades), Consumables, Gems, Materials and Quest. Beside a vendor, Quicksell sells gear with equal or lower Power, keeping upgrades, worn or locked gear, legendaries and supplies.</p></div>
         </div>
 
-        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Item Bar Bindings</p>
+        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Item Bar Bindings</p>
         <p>The bottom item bar has 4 consumable slots (<span class="hl">Z X C V</span>) for potions, scrolls, food, and other consumables. Two ways to assign:</p>
         <div class="mechanic-grid" style="margin-top:1rem;">
           <div class="m-card"><span class="m-card-icon">🖱️</span><div class="m-card-title">Drag &amp; Drop</div><p>Drag a consumable from the inventory bag onto a Z/X/C/V slot. Move the inventory panel out of the way first if it's covering the bar.</p></div>
           <div class="m-card"><span class="m-card-icon">⚡</span><div class="m-card-title">Shift+Right-Click</div><p>One-step keyboard shortcut. Shift+RClick a consumable in the inventory and it auto-assigns to the first empty bar slot.</p></div>
         </div>
 
-        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Quick Actions</p>
+        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Quick Actions</p>
         <p><b>Right-click</b> in inventory → instant equip. <b>Shift+click</b> → sell. <b>Middle-click</b> → toggle lock (locked items can't be sold or junked). <b>Hover</b> any item for tooltip with stats, its G and the level it opens at, a live comparison vs your equipped piece and the Power it would add or cost. Bag tiles glow green for an upgrade and pink for a downgrade, and gear you cannot use yet says what it needs in red at the top of its card. Items on your item bar leave the bag, the way worn gear does.</p>
       </section>
 
@@ -449,9 +449,9 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <h2><span class="icon">🌟</span>Ascendancy System</h2>
         <div class="section-bar"></div>
         <p>At <span class="gold">Level 100</span>, the level cap is reached — but your character is not done. The <b>Ascendancy System</b> unlocks power beyond the cap via <span class="hl">Ascendancy Ability Points (AA Points)</span> earned through kills and boss clears. They also buy ranks on the <b>Power Path</b>: four tracks of 500 ranks (Might for attack; Fortitude for max HP and damage reduction, which stops at 40%; Cunning for speed and gold; Arcana for MP, spell damage and cooldowns, whose cut adds to INT&rsquo;s and stops at 50% with it). AA abilities split into two categories: <b>universal</b> (any class) and <b>class-specific</b>. Each ability has an AA-point requirement and a point cost to slot.</p>
-        <p style="margin-top:1rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.85rem;background:rgba(255,208,96,0.06);border-left:2px solid var(--xu-gold);padding:0.6rem 0.9rem;">⚡ As of v92.48, all 9 active abilities are fully functional — including <b>Void Lord's Grasp</b>, <b>Singularity</b>, <b>Ancient Warcry</b>, <b>Salvation</b>, and <b>Titan's Blow</b>. Slot actives on <span class="hl">U</span>, <span class="hl">Shift+U</span>, <span class="hl">Ctrl+U</span> and <span class="hl">Alt+U</span> for one-press combat use.</p>
+        <p style="margin-top:1rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.85rem;background:rgba(255,208,96,0.06);border-left:2px solid var(--xu-gold);padding:0.6rem 0.9rem;">⚡ As of v92.48, all 9 active abilities are fully functional — including <b>Void Lord's Grasp</b>, <b>Singularity</b>, <b>Ancient Warcry</b>, <b>Salvation</b>, and <b>Titan's Blow</b>. Slot actives on <span class="hl">U</span>, <span class="hl">Shift+U</span>, <span class="hl">Ctrl+U</span> and <span class="hl">Alt+U</span> for one-press combat use.</p>
         <p style="margin-top:1rem;"><b>Vigg the Wise</b> floats above a turning rune circle just west of the central plaza in the <b>Sanctuary of Aelun</b> and trades Ascendancy Points for things you can hold: mech suit and skycar parts, crafting materials, potions, socket gems, socket punches and lightstones, plus a shelf of gear that turns every day. Only he sells the <b>Starseer</b> line, legendary gear for level 100 in night violet and silver, and the <b>Ascendant</b> line on his elite shelf, a full step above anything that drops at the cap. Hover an item on his shelves for its full stat card and a comparison with what you wear.</p>
-        <p style="margin-top:1rem;color:var(--xu-cyan);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Universal (all classes)</p>
+        <p style="margin-top:1rem;color:var(--xu-cyan);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Universal (all classes)</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">💨</span><div class="m-card-title">Second Wind</div><p>When HP drops below 20%, instantly recover 25% Max HP. 90s internal cooldown.</p></div>
           <div class="m-card"><span class="m-card-icon">🎖</span><div class="m-card-title">Veteran's Edge</div><p>Each zone boss killed permanently grants +2 ATK and +5 Max HP. Stacks forever.</p></div>
@@ -460,7 +460,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🗿</span><div class="m-card-title">Iron Will</div><p>-50% death gold loss. On respawn, +10% XP gain for 2 minutes.</p></div>
           <div class="m-card"><span class="m-card-icon">🔋</span><div class="m-card-title">Overcharge</div><p>While above 80% HP, deal +12% bonus damage on all attacks.</p></div>
         </div>
-        <p style="margin-top:1.5rem;color:var(--xu-red);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Warrior-Only</p>
+        <p style="margin-top:1.5rem;color:var(--xu-red);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Warrior-Only</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">💥</span><div class="m-card-title">Titan's Blow</div><p>Devastating melee strike: 2000-3000 DMG, sends enemies flying 5 tiles. 30s CD.</p></div>
           <div class="m-card"><span class="m-card-icon">🩸</span><div class="m-card-title">Undying Rage</div><p>Below 15% HP: +60% attack speed, +30% damage, -2 HP/s drain.</p></div>
@@ -468,7 +468,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🏛</span><div class="m-card-title">Colossus Stance</div><p>Permanently -8% damage taken and +200 Max HP.</p></div>
           <div class="m-card"><span class="m-card-icon">⚔</span><div class="m-card-title">Unlimited Cleave</div><p>All melee attacks hit every enemy within 2.5 tiles with no target limit.</p></div>
         </div>
-        <p style="margin-top:1.5rem;color:var(--xu-purple);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Mage-Only</p>
+        <p style="margin-top:1.5rem;color:var(--xu-purple);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Mage-Only</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🌌</span><div class="m-card-title">Arcane Mastery</div><p>All spells ignore 20% magic resist and deal +8% per 100 INT.</p></div>
           <div class="m-card"><span class="m-card-icon">🕳</span><div class="m-card-title">Singularity</div><p>Pull all enemies within 8 tiles to a point, then explode for 1500-2500 DMG. 35s CD.</p></div>
@@ -476,7 +476,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🔷</span><div class="m-card-title">Mana Fortress</div><p>When HP hits 0, consume 200 MP instead to survive with 1 HP. 60s ICD.</p></div>
           <div class="m-card"><span class="m-card-icon">🌀</span><div class="m-card-title">Void Lord's Grasp</div><p>Summon a void rift for 8s firing homing bolts at all nearby enemies. 50s CD.</p></div>
         </div>
-        <p style="margin-top:1.5rem;color:#39ff8a;font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Healer-Only</p>
+        <p style="margin-top:1.5rem;color:#39ff8a;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Healer-Only</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">✨</span><div class="m-card-title">Divine Ward</div><p>Heal skills have 25% chance to apply a shield = 15% Max HP for 10s.</p></div>
           <div class="m-card"><span class="m-card-icon">🌿</span><div class="m-card-title">Life Weave</div><p>Every kill heals you for 3% of the enemy's max HP.</p></div>
@@ -598,7 +598,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <div class="section-bar"></div>
         <p>Kill enough in any zone and a hot-pink <b>Apex portal</b> can open (25 kills in a zone guarantees one); it stays for 4 minutes. The portal asks before it takes you in. Step through into three rooms that end in a boss. Trial creatures and bosses match your level (or the tier's, if that is higher) and fight with their full abilities. The trial's tier follows the zone's level, from Tier I in the Outpost and Patrol up to Tier VIII in the Lv 100+ zones.</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-cyan);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">8 Tier Difficulty</p>
+        <p style="margin-top:1.25rem;color:var(--xu-cyan);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">8 Tier Difficulty</p>
         <p>Each portal is one of 8 tiers. Higher tier = tougher enemies, more stacked modifiers, better loot. Tier scales the dungeon's name, monster levels, drop rates, and the shards you can earn.</p>
         <ul>
           <li><b>Tier I–II</b> — Apprentice rifts. Up to one modifier. Iron/Bronze shards.</li>
@@ -608,7 +608,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <li><b>Tier VIII — XERON tier.</b> 2–3 modifiers; Mirrored can roll. Pays <b>+2 Apex Shards</b> per clear. The ceiling.</li>
         </ul>
 
-        <p style="margin-top:1.25rem;color:var(--xu-red);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Modifiers — Stack On Top of Tier</p>
+        <p style="margin-top:1.25rem;color:var(--xu-red);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Modifiers — Stack On Top of Tier</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🔥</span><div class="m-card-title">Burning</div><p>Enemies leave fire pools on death. Walk through = sustained damage over time. +20% loot.</p></div>
           <div class="m-card"><span class="m-card-icon">❄️</span><div class="m-card-title">Frozen</div><p>Enemies have a freeze aura that slows player movement and attack speed. +20% loot.</p></div>
@@ -619,7 +619,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">👥</span><div class="m-card-title">Mirrored</div><p>Tier VII–VIII only. Boss spawns a perfect duplicate at 50% HP. Two bosses, one room. +50% loot.</p></div>
         </div>
 
-        <p style="margin-top:1.25rem;color:#39ff8a;font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">The Curator's Apprentice</p>
+        <p style="margin-top:1.25rem;color:#39ff8a;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">The Curator's Apprentice</p>
         <p>An NPC found in <b>XU Outpost</b>. Trade Apex Shards for tier-locked legendaries through a 3-tab vendor:</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🏷</span><div class="m-card-title">TRADE</div><p>Spend shards directly for tier-locked legendaries. Shop refreshes as you climb tiers.</p></div>
@@ -627,7 +627,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">⚒</span><div class="m-card-title">FORGE</div><p>Combine 3 lower-tier shards into 1 higher-tier shard. Slow but reliable progression.</p></div>
         </div>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">25+ Tier-Locked Legendaries</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">25+ Tier-Locked Legendaries</p>
         <p><b>Every Apex Trial boss has a full set of its own</b> at its tier's level &mdash; The Hollow Initiate (Tier I); Magmaforged Brute (Tier II); The Spore Architect (Tier III); Glaciated Sovereign (Tier IV); Wyrm-Touched Vanguard (Tier V); The Lich Sovereign (Tier VI); The Apex Conqueror (Tier VII); The Apex Conqueror (Ascendant) (Tier VIII); and in the Helix Laboratory, Subject Zero. A clear pays two pieces of it (three with two or more modifiers or Cursed), class-weighted like every boss, plus gear for the zone you opened the trial from, gold and Apex Shards. On top of that, the shards buy a unique pool of legendaries that can ONLY be obtained from rifts and the Curator. Highlights: <b>Spore Architect's Staff</b> (T3), <b>Frostfang of the Sovereign</b> (T5), <b>Lich Sovereign's Scepter</b> (T6). The XERON tier (T8) drops with bonus shard quantity — your fastest route to top-end gear.</p>
       </section>
 
@@ -650,7 +650,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <div class="section-bar"></div>
         <p>Seven <b>roaming apex threats</b> that don't respect zone boundaries. Each spawns periodically across the world map, picks a zone, broadcasts a global announcement, and stays for a limited window before despawning. Cross-zone — you have to <em>travel to them</em>.</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-red);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">The Seven</p>
+        <p style="margin-top:1.25rem;color:var(--xu-red);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">The Seven</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🔥</span><div class="m-card-title">Forge Tyrant</div><p>Often Citadel &middot; 160,000 HP. Molten armor, dual hammers, magma quake AOE. Drops fire-themed legendaries.</p></div>
           <div class="m-card"><span class="m-card-icon">👁</span><div class="m-card-title">Eyexor</div><p>Often Vaeltharax's Lair &middot; 950,000 HP. Older than the war. Older than the empire. It remembers when the sky was different.</p></div>
@@ -661,7 +661,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">⚡</span><div class="m-card-title">Electronoid</div><p>Often The Forge &middot; 3,400,000 HP. Once a brilliant scientist who pushed the limits of human consciousness, attempting to merge with pure energy.</p></div>
         </div>
 
-        <p style="margin-top:1.25rem;color:var(--xu-cyan);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">How Spawning Works</p>
+        <p style="margin-top:1.25rem;color:var(--xu-cyan);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">How Spawning Works</p>
         <ul>
           <li><b>Timing</b> — The first appears 2–4 minutes after you enter the world, then one every 5 minutes. Each stays for 4 minutes.</li>
           <li><b>Random selection</b> — When the timer fires, the game picks one of the seven at random.</li>
@@ -672,7 +672,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <li><b>Manual spawn</b> — Console command <span class="hl">spawnWorldBoss(0–6)</span> for testing or community events.</li>
         </ul>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Rewards</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Rewards</p>
         <p>Every world boss drops <b>its own full set</b> &mdash; all four weapon types and a full set of armour and jewellery &mdash; one piece per kill with a 45% chance of a second, leaning toward your class's weapons, plus a tier-appropriate <b>Apex Shard</b> and bonus gold (8,000 + 2,500 per loot tier).</p>
       </section>
 
@@ -682,7 +682,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <div class="section-bar"></div>
         <p>A pre-Xu fey garden that the war never reached. Lv 10+ entry zone, accessed from the <b>north wall of the Patrol Zone</b>. The colors are too bright in a way that feels wrong. The fairies are not helping you.</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Seven enemies</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Seven enemies</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🧚</span><div class="m-card-title">Bloom Sprite</div><p>Pink fairy with petal skirt. Fires petal projectiles. 380 HP. Fast and fragile.</p></div>
           <div class="m-card"><span class="m-card-icon">✨</span><div class="m-card-title">Glimmer Fairy</div><p>Cyan orb with trailing sparkles. Fastest enemy in the zone. 280 HP. Evasive.</p></div>
@@ -693,10 +693,10 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🐝</span><div class="m-card-title">Bixie</div><p>A small bee-winged fairy. Eight hives of three live round the edge of the garden. She weaves in and stings (one sting in four poisons), and the rest of her hive comes when one is hit. Drops the Bixie Stinger, and now and then the Bixie Antennae, a hat with no stats.</p></div>
         </div>
 
-        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Five garden rooms</p>
+        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Five garden rooms</p>
         <p>Player walks south to north through: <b>Entrance Glade</b> (fairy camps + brute pair) → <b>Petal Clearing</b> (vine groves + brutes) → <b>Rose Garden</b> (Thorn Knight mini-boss + court) → <b>Mushroom Ring</b> (signature 4-brute formation around 2 wraiths) → <b>Wildmother's Approach</b> (final guard wave).</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Boss: The Wildmother — 50,000 HP</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Boss: The Wildmother — 50,000 HP</p>
         <p>Ancient willow tree-being with two whip-vine arms ending in flower-blossom hands. Crown of layered leaves with a giant central purple flower and 8 pink/gold side flowers. <b>Four moonstones orbit her crown</b> and fire when the player stands still. Her face is in the bark — two glowing eyes, a horizontal mouth-split that glows orange when she speaks. Vine arms have tremendous reach; stay outside and fire from range.</p>
       </section>
 
@@ -719,7 +719,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <div class="section-bar"></div>
         <p>Hidden raid accessed from the <b>Necropolis</b>. Lv 110 (G11), as high as Xeron; only <a href="#theend">The End</a> lies beyond. A monastery of the Forsaken Order, frozen mid-ritual when their attempt to seal a void rift went wrong six years ago. Heavy purple-gold thunderstorm, sacred lightning, drifting void tornadoes.</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Seven enemies</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Seven enemies</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">⛪</span><div class="m-card-title">Veiled Acolyte</div><p>Low-rank monks frozen mid-prayer. 42K HP. Slow but persistent.</p></div>
           <div class="m-card"><span class="m-card-icon">⚔</span><div class="m-card-title">Penitent Striker</div><p>Order martial guards with purple-gold staves. 55K HP, 5% damage reduction. Don't feel pain.</p></div>
@@ -730,13 +730,13 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card" style="border-color:rgba(255,208,96,0.35);"><span class="m-card-icon">👑</span><div class="m-card-title" style="color:#ffeeaa;">Veiled Cardinal (Mini-Boss)</div><p>Senior officiants who were closest to the altar at the moment the seal failed. <b>240,000 HP</b>, 15% damage reduction.</p></div>
         </div>
 
-        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Boss: The Final Abbot — 6,000,000 HP</p>
+        <p style="margin-top:1.5rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Boss: The Final Abbot — 6,000,000 HP</p>
         <p>The senior officiant of the Forsaken Order, still attempting to complete the ritual after six years. Robed figure with a halo, wielding twin staves — left radiates void, right radiates gold. <b>Twin censers fire void + gold beams that meet in front of him in a column of light</b> — the unfinished work of the ritual. Stand in the column long enough and the ritual accepts you. Members lost to the column do not come back.</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Atmosphere</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Atmosphere</p>
         <p><b>Purple-gold thunderstorm</b> with sacred lightning that strikes vertically with a 3-tier branching pattern. Up to <b>2 active void tornadoes</b> at any time, drifting through the courtyard with hand-tuned curving paths. <b>14 frozen monks</b> still kneeling in the central nave. <b>24 dead trees</b> in the courtyard with leaves frozen mid-fall a meter above the ground. The bell in the tower rings once every 23 minutes.</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Rewards</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Rewards</p>
         <p><b>The Final Abbot's full ten-piece set</b> drops only here. The Coalition's senior command has been quietly funneling their best strike teams toward the Sanctuary because these legendaries are the difference between strike teams surviving Wandering Apex encounters and not surviving them. Sacred choir music underscores every fight in the zone.</p>
       </section>
 
@@ -896,7 +896,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         </div>
 
         <div style="margin-top:2rem;padding:1.25rem 1.5rem;border:1px solid rgba(57,255,138,0.25);background:rgba(2,20,10,0.5);">
-          <div style="font-family:'Share Tech Mono',monospace;font-size:0.72rem;letter-spacing:0.18em;color:#39ff8a;text-transform:uppercase;margin-bottom:0.6rem;">✓ Works on any network</div>
+          <div style="font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.18em;color:#39ff8a;text-transform:uppercase;margin-bottom:0.6rem;">✓ Works on any network</div>
           <p style="font-size:0.92rem;color:var(--xu-text);margin-bottom:0;">Co-op travels over the same secure connection as the rest of the game, so <b>if you can load the game, you can play together</b> &mdash; home wifi, mobile hotspots, and work or school networks alike. There's nothing to configure.</p>
         </div>
       </section>
@@ -983,7 +983,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🛡️</span><div class="m-card-title">Tag &amp; Identity</div><p>Your guild tag appears beside your name above your character — visible to all nearby players. Status symbol earned through grind.</p></div>
         </div>
 
-        <h3 style="color:var(--xu-gold);font-family:'Orbitron',monospace;font-size:0.85rem;letter-spacing:0.1em;margin:2rem 0 0.75rem;text-transform:uppercase;">Guild Perks by Level</h3>
+        <h3 style="color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.85rem;letter-spacing:0.1em;margin:2rem 0 0.75rem;text-transform:uppercase;">Guild Perks by Level</h3>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">⭐</span><div class="m-card-title">Lv 2 — Apprentice</div><p>+5% XP gain on all sources for every member.</p></div>
           <div class="m-card"><span class="m-card-icon">⭐</span><div class="m-card-title">Lv 3 — Journeyman</div><p>+5% gold gain on all sources stacked with above.</p></div>
@@ -1037,7 +1037,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
         <div class="section-bar"></div>
         <p>Rise of Xu features a fully procedural audio engine — the music and the built-in sounds are generated in-browser via Web Audio API oscillators and noise buffers, so the entire soundtrack is code. Recorded sound effects for combat, skills and creatures play on top where they exist.</p>
 
-        <p style="margin-top:1.25rem;color:var(--xu-cyan);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Audio Mixer</p>
+        <p style="margin-top:1.25rem;color:var(--xu-cyan);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Audio Mixer</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🎚</span><div class="m-card-title">Master Volume</div><p>0–100% global volume control. Multiplies with Music and SFX channels.</p></div>
           <div class="m-card"><span class="m-card-icon">🎵</span><div class="m-card-title">Music Channel</div><p>Independent control for zone tracks. Set music to 0 to play in silence with full SFX feedback.</p></div>
@@ -1047,7 +1047,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">⚙</span><div class="m-card-title">Settings Panel</div><p>Open via the Gear icon (⚙) in the top-right HUD. All sliders live there alongside other game options.</p></div>
         </div>
 
-        <p style="margin-top:1.25rem;color:#39ff8a;font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">20 Unique Zone Tracks</p>
+        <p style="margin-top:1.25rem;color:#39ff8a;font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">20 Unique Zone Tracks</p>
         <p>Every zone has its own dedicated procedural track — no music is reused. Each is generated from a unique combination of pads, basslines, lead synths, percussion, and shimmer harmonics, in a key and tempo specific to the zone's mood.</p>
         <ul>
           <li><b>Xu Cemetery</b> — Bm 48bpm, mournful chimes + tolling bell</li>
@@ -1059,7 +1059,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <li>...and 14 more unique zone tracks</li>
         </ul>
 
-        <p style="margin-top:1.25rem;color:var(--xu-red);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Event SFX</p>
+        <p style="margin-top:1.25rem;color:var(--xu-red);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">Event SFX</p>
         <div class="mechanic-grid">
           <div class="m-card"><span class="m-card-icon">🔔</span><div class="m-card-title">World Boss Spawn</div><p>Long ominous bell with deep harmonics. You hear it the moment a world boss appears.</p></div>
           <div class="m-card"><span class="m-card-icon">🎺</span><div class="m-card-title">World Boss Kill</div><p>Triumphant rising fanfare. Em → G → B → high E with a crescendo sweep.</p></div>
@@ -1068,7 +1068,7 @@ tr:hover td{background:rgba(0,229,255,0.03);}
           <div class="m-card"><span class="m-card-icon">🔉</span><div class="m-card-title">Sound Lab</div><p>Type <span class="hl">/sounds</span> in chat. Every mob attack makes a sound, and the MOB ATTACKS tab lists every creature with the file name for its own attack, what it plays now, and a play button.</p></div>
         </div>
 
-        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Share Tech Mono',monospace;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">17 Unique Staff Projectile FX</p>
+        <p style="margin-top:1.25rem;color:var(--xu-gold);font-family:'Jost',sans-serif;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;">17 Unique Staff Projectile FX</p>
         <p>Every legendary staff fires its own visual signature. Voidheart pulses purple void. Dragonbreath leaves a flickering ember trail. Lich Sovereign's Scepter shoots a black hole with three counter-rotating purple corona rings. The 3-way spread is preserved on every staff.</p>
       </section>
 
@@ -1093,11 +1093,11 @@ tr:hover td{background:rgba(0,229,255,0.03);}
 <footer style="padding:3rem 2rem;background:var(--xu-black);border-top:1px solid rgba(0,229,255,0.08);text-align:center;">
   <img src="rox_logo.png" alt="Rise of Xu" class="ft-logo-img">
   <ul style="display:flex;justify-content:center;gap:2rem;list-style:none;margin-bottom:1rem;">
-    <li><a href="index.html" style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Home</a></li>
-    <li><a href="lore.html" style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Lore</a></li>
-    <li><a href="controls.html" style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Controls</a></li>
+    <li><a href="index.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Home</a></li>
+    <li><a href="lore.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Lore</a></li>
+    <li><a href="controls.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Controls</a></li>
   </ul>
-  <p style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;color:rgba(96,112,128,0.5);">Rise of Xu · Created by <a href="https://tehbofis.itch.io" target="_blank" style="color:var(--xu-cyan);text-decoration:none;">Tehbofis</a></p>
+  <p style="font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:rgba(96,112,128,0.5);">Rise of Xu · Created by <a href="https://tehbofis.itch.io" target="_blank" style="color:var(--xu-cyan);text-decoration:none;">Tehbofis</a></p>
 </footer>
 
 <script>

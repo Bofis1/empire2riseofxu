@@ -17,36 +17,36 @@
 :root{--xu-black:#020408;--xu-deep:#060d18;--xu-navy:#0a1628;--xu-cyan:#00e5ff;--xu-gold:#ffcc20;--xu-red:#ff2244;--xu-purple:#8822ff;--xu-green:#00ff88;--xu-text:#dde8f0;--xu-dim:#9aacc0;--glow-cyan:0 0 20px rgba(0,229,255,0.6),0 0 60px rgba(0,229,255,0.2);}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--xu-black);color:var(--xu-text);font-family:'Jost',sans-serif;font-size:17px;line-height:1.9;overflow-x:hidden;}
+body{background:var(--xu-black);color:var(--xu-text);font-family:Jost,sans-serif;font-size:17px;line-height:1.9;overflow-x:hidden;}
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:64px;background:rgba(2,4,8,0.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,229,255,0.08);}
-.nav-logo{font-family:'Jost',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.15em;color:var(--xu-cyan);text-decoration:none;text-shadow:var(--glow-cyan);}
+.nav-logo{font-family:Jost,sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.15em;color:var(--xu-cyan);text-decoration:none;text-shadow:var(--glow-cyan);}
 .nav-logo span{color:var(--xu-gold);}
 .nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a{font-family:Jost,sans-serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
 .nav-links a:hover,.nav-links a.active{color:var(--xu-cyan);}
-.nav-play-btn{font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--xu-black);background:var(--xu-cyan);border:none;padding:0.55rem 1.4rem;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
+.nav-play-btn{font-family:Jost,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--xu-black);background:var(--xu-cyan);border:none;padding:0.55rem 1.4rem;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
 .nav-play-btn:hover{background:var(--xu-gold);}
 
 /* Hero */
 .lore-hero{position:relative;padding:8rem 2rem 5rem;text-align:center;overflow:hidden;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .lore-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(0,50,100,0.3) 0%,var(--xu-black) 70%);}
 .lore-hero-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.05) 3px);pointer-events:none;}
-.eyebrow{font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.4em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.75rem;position:relative;z-index:2;}
-.page-title{font-family:'Jost',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);color:#fff;letter-spacing:0.05em;position:relative;z-index:2;}
+.eyebrow{font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.4em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.75rem;position:relative;z-index:2;}
+.page-title{font-family:Jost,sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);color:#fff;letter-spacing:0.05em;position:relative;z-index:2;}
 .page-title span{color:var(--xu-gold);}
-.hero-quote{margin-top:1.5rem;font-family:'Jost',sans-serif;font-size:1.05rem;color:var(--xu-dim);font-style:italic;max-width:640px;position:relative;z-index:2;line-height:1.8;}
+.hero-quote{margin-top:1.5rem;font-family:Jost,sans-serif;font-size:1.05rem;color:var(--xu-dim);font-style:italic;max-width:640px;position:relative;z-index:2;line-height:1.8;}
 .hero-quote::before{content:'\201C';color:var(--xu-cyan);font-size:1.5rem;line-height:0;vertical-align:-0.4em;}
 .hero-quote::after{content:none;}
-.hero-quote cite{display:block;margin-top:0.75rem;font-family:'Jost',sans-serif;font-size:0.62rem;letter-spacing:0.15em;color:var(--xu-dim);}
+.hero-quote cite{display:block;margin-top:0.75rem;font-family:Jost,sans-serif;font-size:0.62rem;letter-spacing:0.15em;color:var(--xu-dim);}
 
 main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
 /* Chapter layout */
 .lore-chapter{margin-bottom:6rem;position:relative;}
-.chapter-number{font-family:'Jost',sans-serif;font-size:0.62rem;letter-spacing:0.4em;color:rgba(0,229,255,0.35);text-transform:uppercase;margin-bottom:0.25rem;}
-.chapter-label{font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.35em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
+.chapter-number{font-family:Jost,sans-serif;font-size:0.62rem;letter-spacing:0.4em;color:rgba(0,229,255,0.35);text-transform:uppercase;margin-bottom:0.25rem;}
+.chapter-label{font-family:Jost,sans-serif;font-size:0.65rem;letter-spacing:0.35em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
 .chapter-label::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(0,229,255,0.3),transparent);}
-.chapter-title{font-family:'Jost',sans-serif;font-size:2rem;font-weight:900;color:#fff;margin-bottom:1.75rem;letter-spacing:0.04em;}
+.chapter-title{font-family:Jost,sans-serif;font-size:2rem;font-weight:900;color:#fff;margin-bottom:1.75rem;letter-spacing:0.04em;}
 .chapter-title .accent{color:var(--xu-gold);}
 .chapter-title .red{color:var(--xu-red);}
 
@@ -61,8 +61,8 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 /* Pull quote */
 .pull-quote{border-left:3px solid var(--xu-cyan);padding:1.4rem 1.75rem;margin:2.5rem 0;background:rgba(0,229,255,0.04);position:relative;}
 .pull-quote::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--xu-cyan),rgba(0,229,255,0.1));}
-.pull-quote p{font-family:'Jost',sans-serif;font-size:1.08rem;color:var(--xu-text);font-style:italic;line-height:1.8;margin:0;}
-.pull-quote cite{display:block;margin-top:0.85rem;font-family:'Jost',sans-serif;font-size:0.62rem;letter-spacing:0.15em;color:var(--xu-dim);}
+.pull-quote p{font-family:Jost,sans-serif;font-size:1.08rem;color:var(--xu-text);font-style:italic;line-height:1.8;margin:0;}
+.pull-quote cite{display:block;margin-top:0.85rem;font-family:Jost,sans-serif;font-size:0.62rem;letter-spacing:0.15em;color:var(--xu-dim);}
 
 .red-quote{border-left-color:var(--xu-red);}
 .red-quote::before{background:linear-gradient(to bottom,var(--xu-red),rgba(255,34,68,0.1));}
@@ -75,8 +75,8 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 .boss-feature:hover{border-color:rgba(255,34,68,0.3);}
 .boss-feature:hover::before{opacity:1;}
 .boss-icon-lg{font-size:3rem;line-height:1;}
-.boss-title{font-family:'Jost',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.3rem;}
-.boss-location{font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.12em;color:var(--xu-red);text-transform:uppercase;margin-bottom:0.75rem;}
+.boss-title{font-family:Jost,sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.3rem;}
+.boss-location{font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.12em;color:var(--xu-red);text-transform:uppercase;margin-bottom:0.75rem;}
 .boss-desc{font-size:0.95rem;color:var(--xu-dim);line-height:1.75;}
 .boss-desc b{color:var(--xu-text);}
 
@@ -427,7 +427,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">This is why you're here. Not because the Coalition needs another soldier — though it does, it always does. Not because the Outpost needs defending — though it does, and it will again tomorrow. You're here because somewhere between the Patrol Zone and the Necropolis, between Level 1 and whatever comes after Level 100, you are going to learn things that matter. You are going to fight things that have been waiting to be fought for longer than civilization has existed. And at the end, in the rain that isn't rain, in the lightning that hunts, at the feet of a structure that shouldn't exist —</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">You will find out what it was all for.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">You will find out what it was all for.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -488,7 +488,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">What the Curator is guarding, the Coalition does not know. What the city is waiting for, the Coalition cannot determine. The founders left notes in a script that still has not been translated. What the notes say, assuming they say anything — assuming they are not simply ornamental — is anyone's guess. The expedition that brings back the Curator's Core amulet will be the first expedition in fifty centuries to access the city's central memory. Whatever is in that memory, it has been waiting for five thousand years to be accessed. Whatever is in that memory, it is what the Curator has been protecting the whole time. The Coalition's researchers are not sure they want to read it. The researchers have been overruled.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">The city is ready. The staff is waiting. Go see what the duties were.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">The city is ready. The staff is waiting. Go see what the duties were.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -570,7 +570,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">The Wandering Apex are why the Coalition's command structure has, in the last six months, quietly stopped talking about "ending the war" and started talking about "surviving the aftermath." The war was the world the Coalition trained for. The Apex are the world the war produced. Strike teams that bring one of them down receive shards from the kill — fragments of whatever exotic matter holds them together — and these shards are the only known currency the Curator's Apprentice in Neon Hollow will accept. The Apprentice trades them for weapons. The weapons are how strike teams handle the next one.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">They are not assigned to zones. They go where they choose. Track them. Or be where they go.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">They are not assigned to zones. They go where they choose. Track them. Or be where they go.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -613,7 +613,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">The garden has smaller residents, too. Eight hives of <b class="hl">bixies</b> live round its edge beside the pixie camps, three to a hive: small bee-winged fairies in gold and black stripes, with antennae, a stinger and blonde, brunette or ginger hair. A bixie weaves in, stings, and darts back out, and when one of them is struck the rest of her hive comes. Some of her stings carry poison. What she leaves behind is a Bixie Stinger, still sharp, and now and then a pair of her antennae on a headband. <em>They do nothing. Everyone can see them.</em></p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">She was here first. She will be here last. Be respectful. Then leave.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">She was here first. She will be here last. Be respectful. Then leave.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -639,7 +639,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
       </div>
     </div>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">It was built to take orders. It gives them now.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">It was built to take orders. It gives them now.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -678,7 +678,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">The Veiled Sanctuary drops six legendaries. The legendaries cannot be obtained anywhere else. The Coalition's senior command has been quietly funneling their best strike teams toward the Sanctuary for two years now, despite the official position that the Sanctuary is a problem with no clean solution, because the legendaries have been the difference between strike teams surviving Wandering Apex encounters and strike teams not surviving Wandering Apex encounters. The legendaries are how the Coalition is keeping pace with the threats the war has produced. The Sanctuary is the Coalition's least-clean source of its most-essential equipment. This is the kind of compromise the Coalition's command structure is making now. There will be more.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">They tried to seal the war from reality. They failed. What remains is colder, holier, and waiting.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">They tried to seal the war from reality. They failed. What remains is colder, holier, and waiting.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -719,7 +719,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">There is a position the Coalition's senior command has begun to articulate, in private, that it is not yet prepared to make official. The position is that the war was not a war the Dominion expected to win. The war was a war the Dominion expected to <em>survive</em> — at the cost of every surface asset it had — long enough to complete Xeron and migrate the governing intelligence to it. The Coalition has been the cost. The Coalition has been the budget the Dominion was prepared to spend in order to relocate. By this reading, the war on Aethon's surface — fourteen years of it, every zone the Coalition fought through, every boss the Coalition brought down, every settlement that was lost and every settlement that was held — was the part of the operation the Dominion considered <em>expendable.</em> The actual operation was getting Overseer Zero into orbit. The actual operation succeeded. The Coalition is now fighting the part of the war the Dominion always expected to fight last.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">The dominion never died. It relocated. The last fight is the longest fight. The fight that matters is the fight that was always coming.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">The dominion never died. It relocated. The last fight is the longest fight. The fight that matters is the fight that was always coming.</p>
   </div>
 
 
@@ -830,7 +830,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">The mythic tier is called the <span class="red">Void Lantern</span>. Hessek does not sell it. Nothing reliably drops it yet. There are rumors of a violet shard the Archivist keeps in his back pocket and will not show. He smiles when you ask.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.15rem;color:#d4b8ff;letter-spacing:0.04em;margin-top:2rem;">The war on Aethon is over. The war on what comes after Aethon has just begun.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.15rem;color:#d4b8ff;letter-spacing:0.04em;margin-top:2rem;">The war on Aethon is over. The war on what comes after Aethon has just begun.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -858,7 +858,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">Kill her, and the dream does not end &mdash; it just lets go of you. The colors stay. The trees keep their slow impossible breathing. Somewhere deeper in the canopy something is already beginning to dream again, because that is all the Lucidwilde has ever done and all it will ever do. You came for the colors. You are one of the very few who left before the madness came for the rest.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#d9a0ff;letter-spacing:0.05em;margin-top:2rem;">Come for the colors. Stay for the madness. Leave, if the canopy lets you.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#d9a0ff;letter-spacing:0.05em;margin-top:2rem;">Come for the colors. Stay for the madness. Leave, if the canopy lets you.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -888,7 +888,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">Kill him and the harmonic does not stop &mdash; it just loses the will that aimed it. The spires keep gleaming. The craft keep drifting the skylanes. The city goes on humming to itself, beautiful and golden and patient, waiting for the next mind willing to sit the throne. The Xu have rebuilt themselves out of stone and out of resonance now. Whatever comes after, they will rebuild out of that too.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Where stars align, the dominion endures &mdash; and legends are forged against it.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Where stars align, the dominion endures &mdash; and legends are forged against it.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -916,7 +916,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">No one knows what happens if the Keeper falls. The cartographers have a theory and they do not like it: that the Reach is not a place at all, but a <em>function</em> &mdash; the universe's own garbage collection, the routine that ends a cycle cleanly so the next one can begin. Kill the Keeper, and you do not save the world. You interrupt its ending. What that leaves behind is not a portal home. It is a way onward.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Every empire believed it was the last. The Reach is where the question is finally answered.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Every empire believed it was the last. The Reach is where the question is finally answered.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -942,7 +942,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">The creatures of The End drop <b class="hl">Endwrought</b> gear and its bosses drop <b class="hl">Endborn</b> gear, stronger than anything else in the game. <span class="hl">Horizon's Edge</span>: <em>however far you walk, it is still in front of you.</em> <span class="hl">Coat of Many Lands</span>: <em>stitched from a piece of everywhere; the seams do not agree on the weather.</em> <span class="hl">Heart of the Last Star</span>: <em>still warm. It will be for a while yet.</em></p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Band of No Return. It goes on easily.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Band of No Return. It goes on easily.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -968,7 +968,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">The Delves pay in five sets of their own, found in every G from the first to the eleventh: the <span class="hl">Circuitbound Array</span>, the <span class="hl">Deepwarden's Kit</span>, the <span class="hl">Sunroot Regalia</span>, the <span class="hl">Rimegrave Vestments</span> and the <span class="hl">Starcinder Panoply</span>. Their armour is <em>pulled out of a Delve wall still warm</em>, <em>woven where the temple and the forest stopped arguing</em>, or <em>forged where the mountain burned through into the dark between stars</em>. The Rimegrave pieces are <em>grave clothes for a body that got up again</em>.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">Issued to those who guard what is below. Rarely handed back.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:#fff;letter-spacing:0.05em;margin-top:2rem;">Issued to those who guard what is below. Rarely handed back.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -985,7 +985,7 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 
     <p class="lore-text">Not everything in the Sanctuary of Aelun is quiet. In its south-east corner, where the Barracks East once stood, rises the <span class="hl">Gilded Xu Resort</span>, a curved tower of gold glass under a glowing XU crest, ringed in neon and swept by searchlights. A red carpet runs under a gold canopy to the doors of the <b>Gilded Xu Casino</b>, where chrome robot dealers run thirteen games for your gold and a VIP room waits for those who keep winning.</p>
 
-    <p class="lore-text" style="text-align:center;font-family:'Jost',sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Gold buys what a merchant has. Ascendancy buys what a merchant could never find.</p>
+    <p class="lore-text" style="text-align:center;font-family:Jost,sans-serif;font-size:1.2rem;color:var(--xu-gold);letter-spacing:0.05em;margin-top:2rem;">Gold buys what a merchant has. Ascendancy buys what a merchant could never find.</p>
   </div>
 
   <div class="ch-divider"></div>
@@ -1115,11 +1115,11 @@ main{max-width:900px;margin:0 auto;padding:4rem 2rem 8rem;}
 <footer style="padding:3rem 2rem;background:var(--xu-black);border-top:1px solid rgba(0,229,255,0.08);text-align:center;">
   <img src="rox_logo.png" alt="Rise of Xu" class="ft-logo-img">
   <ul style="display:flex;justify-content:center;gap:2rem;list-style:none;margin-bottom:1rem;">
-    <li><a href="index.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Home</a></li>
-    <li><a href="mechanics.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Mechanics</a></li>
-    <li><a href="controls.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Controls</a></li>
+    <li><a href="index.html" style="font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Home</a></li>
+    <li><a href="mechanics.html" style="font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Mechanics</a></li>
+    <li><a href="controls.html" style="font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Controls</a></li>
   </ul>
-  <p style="font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:rgba(96,112,128,0.5);">Rise of Xu · Created by <a href="https://tehbofis.itch.io" target="_blank" style="color:var(--xu-cyan);text-decoration:none;">Tehbofis</a></p>
+  <p style="font-family:Jost,sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:rgba(96,112,128,0.5);">Rise of Xu · Created by <a href="https://tehbofis.itch.io" target="_blank" style="color:var(--xu-cyan);text-decoration:none;">Tehbofis</a></p>
 </footer>
 
 <script>

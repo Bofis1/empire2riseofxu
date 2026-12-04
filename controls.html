@@ -17,29 +17,29 @@
 :root{--xu-black:#020408;--xu-deep:#060d18;--xu-navy:#0a1628;--xu-cyan:#00e5ff;--xu-gold:#ffcc20;--xu-red:#ff2244;--xu-purple:#8822ff;--xu-green:#00ff88;--xu-text:#dde8f0;--xu-dim:#9aacc0;--glow-cyan:0 0 20px rgba(0,229,255,0.6),0 0 60px rgba(0,229,255,0.2);}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:var(--xu-black);color:var(--xu-text);font-family:'Jost',sans-serif;font-size:17px;line-height:1.75;overflow-x:hidden;}
+body{background:var(--xu-black);color:var(--xu-text);font-family:Jost,sans-serif;font-size:17px;line-height:1.75;overflow-x:hidden;}
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:64px;background:rgba(2,4,8,0.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,229,255,0.08);}
-.nav-logo{font-family:'Jost',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.15em;color:var(--xu-cyan);text-decoration:none;text-shadow:var(--glow-cyan);}
+.nav-logo{font-family:Jost,sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.15em;color:var(--xu-cyan);text-decoration:none;text-shadow:var(--glow-cyan);}
 .nav-logo span{color:var(--xu-gold);}
 .nav-links{display:flex;gap:2rem;list-style:none;}
-.nav-links a{font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a{font-family:Jost,sans-serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--xu-dim);text-decoration:none;text-transform:uppercase;transition:color 0.2s;}
 .nav-links a:hover,.nav-links a.active{color:var(--xu-cyan);}
-.nav-play-btn{font-family:'Jost',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--xu-black);background:var(--xu-cyan);border:none;padding:0.55rem 1.4rem;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
+.nav-play-btn{font-family:Jost,sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--xu-black);background:var(--xu-cyan);border:none;padding:0.55rem 1.4rem;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s;}
 .nav-play-btn:hover{background:var(--xu-gold);}
 .page-hero{padding:8rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;}
 .page-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
 .page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--xu-cyan),transparent);}
-.eyebrow{font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.4em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.75rem;position:relative;z-index:2;}
-.page-title{font-family:'Jost',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);color:#fff;letter-spacing:0.05em;position:relative;z-index:2;}
+.eyebrow{font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.4em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.75rem;position:relative;z-index:2;}
+.page-title{font-family:Jost,sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);color:#fff;letter-spacing:0.05em;position:relative;z-index:2;}
 .page-title span{color:var(--xu-gold);}
 .page-sub{margin-top:1rem;font-size:1rem;color:var(--xu-dim);position:relative;z-index:2;}
 
 main{max-width:1000px;margin:0 auto;padding:4rem 2rem 6rem;}
 
 /* Section headers */
-.section-eyebrow{font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.35em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
+.section-eyebrow{font-family:Jost,sans-serif;font-size:0.65rem;letter-spacing:0.35em;color:var(--xu-cyan);text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.75rem;}
 .section-eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(0,229,255,0.3),transparent);}
-.section-title{font-family:'Jost',sans-serif;font-size:1.7rem;font-weight:900;color:#fff;margin-bottom:2rem;letter-spacing:0.03em;}
+.section-title{font-family:Jost,sans-serif;font-size:1.7rem;font-weight:900;color:#fff;margin-bottom:2rem;letter-spacing:0.03em;}
 .section-title span{color:var(--xu-gold);}
 .ctrl-section{margin-bottom:4rem;}
 
@@ -54,7 +54,7 @@ main{max-width:1000px;margin:0 auto;padding:4rem 2rem 6rem;}
   border-bottom:3px solid rgba(0,229,255,0.4);
   border-radius:4px;
   width:48px;height:48px;
-  font-family:'Jost',sans-serif;
+  font-family:Jost,sans-serif;
   font-size:0.7rem;
   color:var(--xu-text);
   position:relative;
@@ -83,17 +83,17 @@ main{max-width:1000px;margin:0 auto;padding:4rem 2rem 6rem;}
 @media(max-width:600px){.binding-grid{grid-template-columns:1fr;}}
 .binding{display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1rem;background:var(--xu-deep);border:1px solid rgba(255,255,255,0.04);transition:border-color 0.2s;}
 .binding:hover{border-color:rgba(0,229,255,0.15);}
-.key-badge{font-family:'Jost',sans-serif;font-size:0.7rem;color:var(--xu-cyan);background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.3);padding:0.25rem 0.6rem;border-radius:3px;white-space:nowrap;min-width:44px;text-align:center;}
+.key-badge{font-family:Jost,sans-serif;font-size:0.7rem;color:var(--xu-cyan);background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.3);padding:0.25rem 0.6rem;border-radius:3px;white-space:nowrap;min-width:44px;text-align:center;}
 .key-badge.gold{color:var(--xu-gold);background:rgba(255,204,32,0.08);border-color:rgba(255,204,32,0.3);}
 .key-badge.red{color:var(--xu-red);background:rgba(255,34,68,0.08);border-color:rgba(255,34,68,0.3);}
 .key-badge.purple{color:var(--xu-purple);background:rgba(136,34,255,0.08);border-color:rgba(136,34,255,0.3);}
 .key-badge.green{color:var(--xu-green);background:rgba(0,255,136,0.08);border-color:rgba(0,255,136,0.3);}
 .combo-callout{margin-top:1.5rem;padding:1.25rem 1.5rem;background:linear-gradient(135deg,rgba(136,34,255,0.06),rgba(0,229,255,0.04));border:1px solid rgba(136,34,255,0.25);border-left:3px solid var(--xu-purple);border-radius:3px;}
-.combo-callout h4{font-family:'Jost',sans-serif;font-size:0.95rem;color:#fff;margin-bottom:0.5rem;letter-spacing:0.06em;}
+.combo-callout h4{font-family:Jost,sans-serif;font-size:0.95rem;color:#fff;margin-bottom:0.5rem;letter-spacing:0.06em;}
 .combo-callout p{font-size:0.85rem;color:var(--xu-text);line-height:1.65;}
 .combo-callout .pair{display:inline-flex;align-items:center;gap:0.35rem;margin:0 0.5rem;}
-.combo-callout .plus{color:var(--xu-dim);font-family:'Jost',sans-serif;}
-.ctrl-subhead{font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.25em;color:var(--xu-cyan);text-transform:uppercase;margin:1.75rem 0 0.75rem;padding-bottom:0.4rem;border-bottom:1px solid rgba(0,229,255,0.15);}
+.combo-callout .plus{color:var(--xu-dim);font-family:Jost,sans-serif;}
+.ctrl-subhead{font-family:Jost,sans-serif;font-size:0.72rem;letter-spacing:0.25em;color:var(--xu-cyan);text-transform:uppercase;margin:1.75rem 0 0.75rem;padding-bottom:0.4rem;border-bottom:1px solid rgba(0,229,255,0.15);}
 .binding-desc{font-size:0.92rem;color:var(--xu-dim);}
 .binding-desc b{color:var(--xu-text);}
 
@@ -111,7 +111,7 @@ main{max-width:1000px;margin:0 auto;padding:4rem 2rem 6rem;}
 .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.5rem;}
 .tip-card{background:var(--xu-deep);border:1px solid rgba(255,204,32,0.1);padding:1.5rem;position:relative;overflow:hidden;}
 .tip-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--xu-gold);}
-.tip-num{font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.2em;color:var(--xu-gold);margin-bottom:0.5rem;}
+.tip-num{font-family:Jost,sans-serif;font-size:0.65rem;letter-spacing:0.2em;color:var(--xu-gold);margin-bottom:0.5rem;}
 .tip-card p{font-size:0.9rem;color:var(--xu-dim);line-height:1.7;}
 .tip-card p b{color:var(--xu-text);}
 .tip-card p .hl{color:var(--xu-cyan);}
@@ -455,7 +455,7 @@ main{max-width:1000px;margin:0 auto;padding:4rem 2rem 6rem;}
       <p><b style="color:var(--xu-text)">8.</b> When you see the hint overlay, you know it's working. Have fun.</p>
     </div>
 
-    <p style="margin-top:1.5rem;font-size:0.78rem;color:var(--xu-dim);font-family:'Jost',sans-serif;letter-spacing:0.08em;line-height:1.7;">
+    <p style="margin-top:1.5rem;font-size:0.78rem;color:var(--xu-dim);font-family:Jost,sans-serif;letter-spacing:0.08em;line-height:1.7;">
       ⚠ Bindings use the Web Gamepad Standard mapping. Off-brand controllers that don't report a standard mapping may have buttons in different indices.
       <br>
       ⚠ Text entry (chat, login name, character creation) still requires a real keyboard. A virtual keyboard for controllers is on the backlog.
@@ -564,11 +564,11 @@ main{max-width:1000px;margin:0 auto;padding:4rem 2rem 6rem;}
 <footer style="padding:3rem 2rem;background:var(--xu-black);border-top:1px solid rgba(0,229,255,0.08);text-align:center;">
   <img src="rox_logo.png" alt="Rise of Xu" class="ft-logo-img">
   <ul style="display:flex;justify-content:center;gap:2rem;list-style:none;margin-bottom:1rem;">
-    <li><a href="index.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Home</a></li>
-    <li><a href="mechanics.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Mechanics</a></li>
-    <li><a href="lore.html" style="font-family:'Jost',sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Lore</a></li>
+    <li><a href="index.html" style="font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Home</a></li>
+    <li><a href="mechanics.html" style="font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Mechanics</a></li>
+    <li><a href="lore.html" style="font-family:Jost,sans-serif;font-size:0.7rem;letter-spacing:0.2em;color:var(--xu-dim);text-decoration:none;" onmouseenter="this.style.color='var(--xu-cyan)'" onmouseleave="this.style.color='var(--xu-dim)'">Lore</a></li>
   </ul>
-  <p style="font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:rgba(96,112,128,0.5);">Rise of Xu · Created by <a href="https://tehbofis.itch.io" target="_blank" style="color:var(--xu-cyan);text-decoration:none;">Tehbofis</a></p>
+  <p style="font-family:Jost,sans-serif;font-size:0.65rem;letter-spacing:0.15em;color:rgba(96,112,128,0.5);">Rise of Xu · Created by <a href="https://tehbofis.itch.io" target="_blank" style="color:var(--xu-cyan);text-decoration:none;">Tehbofis</a></p>
 </footer>
 
 <script>

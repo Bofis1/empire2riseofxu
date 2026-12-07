@@ -166,6 +166,8 @@ main{max-width:1280px;margin:0 auto;padding:3rem 2rem 6rem;}
 .boss-card.world::before{background:linear-gradient(to right,var(--xu-purple),transparent);}
 .ost-head{color:var(--xu-dim);letter-spacing:0.06em;margin:0 0 1.2rem;font-size:0.9rem;}
 .ost-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0.9rem;}
+.zone-theme{display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;font-family:Jost,sans-serif;font-size:0.72rem;letter-spacing:0.08em;color:var(--xu-cyan);border:1px solid rgba(0,229,255,0.3);padding:0.3rem 0.7rem;transition:border-color 0.2s;}
+.zone-theme:hover,.zone-theme.playing{border-color:var(--xu-cyan);}
 .ost-card{display:flex;align-items:center;gap:1rem;background:var(--xu-deep);border:1px solid rgba(0,229,255,0.15);padding:0.95rem 1.1rem;position:relative;overflow:hidden;transition:border-color 0.2s;}
 .ost-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--xu-cyan),transparent);}
 .ost-card:hover{border-color:rgba(0,229,255,0.5);}
@@ -1189,7 +1191,7 @@ footer p{font-family:Jost,sans-serif;font-size:0.62rem;letter-spacing:0.2em;colo
   <div class="ach-grid" id="ach-grid"></div>
 </div>
 <div class="wiki-panel" id="panel-soundtrack">
-  <div class="ost-bar"><p class="ost-head">Every zone in Rise of Xu has its own original score — generated live in pure Web Audio, no audio files. Click a track to play it in your browser; click again to stop.</p><label class="ost-vol">VOL<input id="ost-volume" type="range" min="0" max="100" value="80"></label></div>
+  <div class="ost-bar"><p class="ost-head">Every zone in Rise of Xu has its own original score, 44 in all — generated live in pure Web Audio, no audio files. Click a track to play it in your browser; click again to stop.</p><label class="ost-vol">VOL<input id="ost-volume" type="range" min="0" max="100" value="80"></label></div>
   <div class="filter-bar"><input class="filter-search" id="ost-search" type="text" placeholder="Search the soundtrack by zone, title, or style..."></div>
   <div class="ost-list" id="ost-list"></div>
 </div></main>
@@ -3553,6 +3555,442 @@ const MUSIC = (()=>{
     return 4 * B;
   }
 
+  // ══════════════════════════════════════════════════════
+  // a1002 — THIRTEEN NEW ZONE THEMES for the zones that had no music of their own
+  //   (they played silence, or borrowed another zone's track). Built from the same
+  //   instruments as the rest of the soundtrack, plus a few small voices below
+  //   (bell, pluck, glide, noise swell, sweep, saw bass).
+  //   Each is a 16-bar loop of 256 eighth-steps, one chord per 32 steps.
+  // ══════════════════════════════════════════════════════
+  const _MZ = { min:[0,2,3,5,7,8,10], hmin:[0,2,3,5,7,8,11], lyd:[0,2,4,6,7,9,11], phd:[0,1,4,5,7,8,10], xu:[0,1,4,6,7,10] };
+  function _mzF(sc, base, d){ const n = sc.length, o = Math.floor(d/n), i = d - o*n; return base*Math.pow(2, (sc[i] + 12*o)/12); }
+  function _mzRnd(seed){ let s = (seed >>> 0) || 1; return function(){ s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s/4294967296; }; }
+  let _mzNB = null;
+  function _mzNoise(){ const c = ac(); if(!_mzNB || _mzNB.sampleRate !== c.sampleRate){ const len = c.sampleRate*2; _mzNB = c.createBuffer(1, len, c.sampleRate); const d = _mzNB.getChannelData(0); for(let i = 0; i < len; i++) d[i] = Math.random()*2 - 1; } return _mzNB; }
+  function _mzOut(g, dry, wet, rev){ const c = ac(); const d = c.createGain(); d.gain.value = dry; g.connect(d); d.connect(mg()); if(wet){ const w = c.createGain(); w.gain.value = wet; g.connect(w); w.connect(rev || getRev()); } }
+  function _mzKick(t, v, hi){ const c = ac(); const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(hi || 150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.09); const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.34); o.connect(g); g.connect(mg()); o.start(t); o.stop(t + 0.36); }
+  function _mzTom(t, f, v, dec){ const c = ac(), D = dec || 0.45; const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f*1.5, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.06); const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + D); o.connect(g); _mzOut(g, 0.8, 0.3); o.start(t); o.stop(t + D + 0.05); perc(f*6, 0.03, v*0.25, t); }
+  function _mzPluck(f, dur, vol, t, type, bright){ if(!isFinite(f) || !isFinite(t)) return; const c = ac(); const o = c.createOscillator(); o.type = type || 'triangle'; o.frequency.value = f; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(Math.min(16000, f*(bright || 6)), t); lp.frequency.exponentialRampToValueAtTime(Math.min(16000, f*1.2), t + dur); const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); o.connect(lp); lp.connect(g); _mzOut(g, 0.6, 0.45); o.start(t); o.stop(t + dur + 0.05); }
+  function _mzBell(f, dur, vol, t, ratio){ if(!isFinite(f) || !isFinite(t)) return; const c = ac(); const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; const m = c.createOscillator(); m.type = 'sine'; m.frequency.value = f*(ratio || 3.5); const mi = c.createGain(); mi.gain.setValueAtTime(f*2.2, t); mi.gain.exponentialRampToValueAtTime(f*0.05, t + dur*0.6); m.connect(mi); mi.connect(o.frequency); const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); o.connect(g); _mzOut(g, 0.5, 0.6, getLongRev()); o.start(t); m.start(t); o.stop(t + dur + 0.05); m.stop(t + dur + 0.05); }
+  function _mzGlide(f1, f2, dur, vol, t, type, vib){ if(!isFinite(f1) || !isFinite(f2) || !isFinite(t)) return; const c = ac(); const o = c.createOscillator(); o.type = type || 'sawtooth'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + Math.min(0.25, dur*0.4)); if(vib){ const l = c.createOscillator(); l.frequency.value = 5.2; const lg = c.createGain(); lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f2*vib, t + dur*0.5); l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + 0.05); } const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, f2*3); lp.Q.value = 2; const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(0.06, dur*0.3)); g.gain.setValueAtTime(vol*0.8, t + dur*0.6); g.gain.linearRampToValueAtTime(0, t + dur); o.connect(lp); lp.connect(g); _mzOut(g, 0.5, 0.5); o.start(t); o.stop(t + dur + 0.05); }
+  function _mzSwell(fc, dur, vol, t, q){ const c = ac(); const s = c.createBufferSource(); s.buffer = _mzNoise(); s.loop = true; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = fc; bp.Q.value = q || 0.8; const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur*0.6); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(bp); bp.connect(g); _mzOut(g, 0.5, 0.5); s.start(t); s.stop(t + dur + 0.05); }
+  function _mzSweep(f1, f2, dur, vol, t){ const c = ac(); const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur); const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(Math.min(12000, f1*2), t); bp.frequency.exponentialRampToValueAtTime(Math.min(12000, f2*2), t + dur); bp.Q.value = 6; const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur*0.15); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); o.connect(bp); bp.connect(g); _mzOut(g, 0.4, 0.6, getLongRev()); o.start(t); o.stop(t + dur + 0.05); }
+  function _mzSawBass(f, dur, vol, t, cut){ if(!isFinite(f) || !isFinite(t)) return; const c = ac(), C = cut || 500; const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(C, t); lp.frequency.exponentialRampToValueAtTime(C*0.35, t + dur); lp.Q.value = 5; const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.setValueAtTime(vol*0.7, t + dur*0.6); g.gain.linearRampToValueAtTime(0, t + dur); o.connect(lp); lp.connect(g); g.connect(mg()); o.start(t); o.stop(t + dur + 0.05); }
+  // chords + bass under the whole loop: prog = 8 scale degrees, one per 32 steps
+  function _mzBed(sc, base, prog, S, t0, o){
+    prog.forEach(function(r, i){
+      const b = t0 + i*32*S;
+      if(o.pad) [0, 2, 4].concat(o.ext ? [6] : []).forEach(function(k, j){ pad(_mzF(sc, base, r + k), 32*S*1.03, o.pad*(j > 2 ? 0.6 : 1), b, o.det || 6); });
+      if(o.bass) (o.bassPat || [[0, 32]]).forEach(function(p){ bass(_mzF(sc, base/4, r)*(p[2] || 1), p[1]*S*0.92, o.bass, b + p[0]*S); });
+    });
+  }
+  // [step, scale degree, length] lists
+  function _mzMel(sc, base, list, S, t0, fn, vol, leg){ list.forEach(function(e){ fn(_mzF(sc, base, e[1]), e[2]*S*(leg || 0.85), vol, t0 + e[0]*S); }); }
+  const _mzLow = function(f, d, v, t){ pad(f/2, d, v, t, 3); };   // a soft octave-below double for a lead line
+
+  // ── HELIX LABORATORY — "Splice": C# minor, 96 BPM. Two arpeggios wind round each other
+  //   like a double helix over a slow heartbeat, with bubbling vats and a glassy bell lead.
+  function scheduleHelixLab(startT){
+    const S = 60/96/2, sc = _MZ.min, B = freq('Cs', 3), rnd = _mzRnd(1002);
+    const prog = [0, 5, 3, 4, 0, 5, 6, 4], K = [0, 2, 4, 7, 9, 11, 14, 11];
+    _mzBed(sc, B, prog, S, startT, { pad:0.024, det:9, bass:0.24, bassPat:[[0,12],[16,12],[28,4,2]] });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S;
+      for(let s = 0; s < 32; s++){
+        const up = (s >> 1) % 8;
+        if(s % 2 === 0) _mzPluck(_mzF(sc, B*2, r + K[up]), 0.5, 0.03, b + s*S, 'triangle', 5);
+        else if(i >= 2) _mzPluck(_mzF(sc, B*4, r + K[7 - up]), 0.4, 0.016, b + s*S, 'sine', 3);
+      }
+      shimmer(_mzF(sc, B*4, r + 4), 32*S, 0.012, b);
+    });
+    for(let bar = 0; bar < 16; bar++){ const b = startT + bar*16*S; _mzKick(b, 0.16, 90); _mzKick(b + 0.26, 0.1, 80); perc(7000, 0.02, 0.018, b + 8*S); }
+    for(let k = 0; k < 40; k++){ const t = startT + rnd()*250*S, f = 500 + rnd()*900; _mzGlide(f, f*1.8, 0.09, 0.011, t, 'sine'); }
+    _mzMel(sc, B*2, [
+      [64,7,6],[70,5,2],[72,3,4],[76,5,4],[80,7,4],[84,8,4],[88,10,8],
+      [96,8,6],[102,6,2],[104,4,8],[112,6,4],[116,8,4],[120,11,8],
+      [128,7,8],[136,9,4],[140,7,4],[144,4,8],[152,2,4],[156,4,4],
+      [160,9,6],[166,7,2],[168,5,8],[176,7,4],[180,9,4],[184,12,8],
+      [192,13,6],[198,12,2],[200,10,8],[208,8,4],[212,10,4],[216,13,8],
+      [224,11,8],[232,10,4],[236,8,4],[240,6,8],[248,4,8],
+    ], S, startT, function(f, d, v, t){ _mzBell(f, Math.max(0.8, d*1.6), v, t, 3.01); }, 0.045);
+    return 256*S;
+  }
+
+  // ── THE REACH — "Machine Cathedral": D minor, 100 BPM. A 3+3+2 machine ostinato, metal
+  //   clanks and anvil pings under a slow brass-like theme.
+  function scheduleReach(startT){
+    const S = 60/100/2, sc = _MZ.min, B = freq('D', 3);
+    const prog = [0, 5, 3, 4, 0, 6, 5, 4];
+    _mzBed(sc, B, prog, S, startT, { pad:0.024, det:4, ext:true });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S;
+      for(let s = 0; s < 32; s += 8) [0, 3, 6].forEach(function(o, k){ _mzSawBass(_mzF(sc, B/2, r)*(k === 2 ? 2 : 1), (k === 2 ? 2 : 3)*S*0.8, 0.15, b + (s + o)*S, 420); });
+      bass(_mzF(sc, B/4, r), 32*S*0.95, 0.17, b);
+    });
+    for(let bar = 0; bar < 16; bar++){
+      const b = startT + bar*16*S;
+      [0, 6, 8, 14].forEach(function(s){ _mzKick(b + s*S, 0.25, 120); });
+      [4, 12].forEach(function(s){ perc(1900, 0.09, 0.12, b + s*S); perc(5200, 0.05, 0.06, b + s*S); });
+      [3, 11].forEach(function(s){ _mzBell(freq('D', 6), 0.25, 0.018, b + s*S, 1.41); });
+      for(let h = 0; h < 16; h += 2) perc(8000, 0.02, h % 4 ? 0.022 : 0.036, b + h*S);
+      if(bar % 4 === 3) [12, 13, 14, 15].forEach(function(s, k){ _mzTom(b + s*S, [110, 98, 82, 73][k], 0.18); });
+      if(bar % 8 === 0) _mzSwell(5000, 8*S, 0.03, b + 8*S, 1.5);
+    }
+    const mel = [
+      [0,4,6],[6,3,2],[8,4,4],[12,7,8],[20,6,4],[24,4,8],
+      [32,5,6],[38,4,2],[40,5,4],[44,7,4],[48,9,8],[56,7,8],
+      [64,8,6],[70,7,2],[72,5,8],[80,3,4],[84,5,4],[88,7,8],
+      [96,6,4],[100,4,4],[104,8,8],[112,6,8],[120,4,8],
+      [128,7,6],[134,9,2],[136,11,8],[144,9,4],[148,7,4],[152,4,8],
+      [160,8,6],[166,10,2],[168,13,8],[176,10,8],[184,8,8],
+      [192,9,6],[198,7,2],[200,5,8],[208,7,4],[212,9,4],[216,12,8],
+      [224,11,8],[232,8,4],[236,6,4],[240,4,16],
+    ];
+    _mzMel(sc, B*2, mel, S, startT, lead, 0.08, 0.9);
+    _mzMel(sc, B*2, mel, S, startT, _mzLow, 0.03, 0.9);
+    return 256*S;
+  }
+
+  // ── THE COLOSSEUM — "Blood and Sand": E Phrygian dominant, 132 BPM. War drums, a
+  //   roaring crowd, a plucked ostinato and a horn call.
+  function scheduleArena(startT){
+    const S = 60/132/2, sc = _MZ.phd, B = freq('E', 3);
+    const prog = [0, 1, 0, 1, 3, 6, 1, 0];
+    _mzBed(sc, B, prog, S, startT, { pad:0.022, det:5, bass:0.24, bassPat:[[0,4],[6,4],[8,4],[14,2],[16,4],[22,4],[24,4],[30,2,2]] });
+    for(let bar = 0; bar < 16; bar++){
+      const b = startT + bar*16*S;
+      [0, 8].forEach(function(s){ _mzKick(b + s*S, 0.28, 110); });
+      [0, 3, 6, 11, 14].forEach(function(s, k){ _mzTom(b + s*S, k % 2 ? 110 : 82, 0.16, 0.35); });
+      [4, 12].forEach(function(s){ perc(1200, 0.08, 0.14, b + s*S); perc(3400, 0.05, 0.06, b + s*S); });
+      for(let h = 0; h < 16; h++) perc(6500, 0.025, h % 2 ? 0.015 : 0.03, b + h*S);
+      if(bar % 4 === 3) for(let s = 8; s < 16; s++) _mzTom(b + s*S, 82 + (s - 8)*6, 0.08 + (s - 8)*0.015, 0.3);
+      if(bar >= 4) for(let s = 0; s < 16; s++) _mzPluck(_mzF(sc, B*2, [0,1,0,2,0,1,4,2][s % 8] + prog[bar >> 1]), 0.18, 0.016, b + s*S, 'sawtooth', 4);
+    }
+    _mzSwell(900, 32*S, 0.05, startT); _mzSwell(900, 32*S, 0.05, startT + 128*S); _mzSwell(650, 16*S, 0.07, startT + 240*S);
+    const mel = [
+      [0,4,4],[4,5,2],[6,4,2],[8,2,4],[12,1,2],[14,2,2],[16,0,8],[24,1,4],[28,2,4],
+      [32,3,4],[36,5,2],[38,3,2],[40,1,4],[44,2,4],[48,3,4],[52,2,2],[54,1,2],[56,0,8],
+      [64,7,4],[68,8,2],[70,7,2],[72,5,4],[76,4,4],[80,5,2],[82,4,2],[84,2,4],[88,4,8],
+      [96,8,4],[100,7,4],[104,5,4],[108,3,4],[112,1,8],[120,2,4],[124,1,4],
+      [128,7,6],[134,8,2],[136,10,8],[144,8,4],[148,7,4],[152,5,8],
+      [160,6,6],[166,8,2],[168,10,4],[172,11,4],[176,10,4],[180,8,4],[184,6,8],
+      [192,8,4],[196,7,2],[198,8,2],[200,10,8],[208,8,4],[212,7,4],[216,5,8],
+      [224,4,4],[228,5,2],[230,4,2],[232,2,4],[236,1,4],[240,0,16],
+    ];
+    _mzMel(sc, B*2, mel, S, startT, lead, 0.09, 0.9);
+    _mzMel(sc, B*2, mel, S, startT, _mzLow, 0.03, 0.9);
+    return 256*S;
+  }
+
+  // ── THE END — "Last Light": B minor, 64 BPM. A slow lament on bells over a drone,
+  //   wind and a faint heartbeat, wide pads in a long reverb.
+  function scheduleEnd(startT){
+    const S = 60/64/2, sc = _MZ.min, B = freq('B', 2);
+    const prog = [0, 5, 2, 6, 3, 0, 4, 4];
+    _mzBed(sc, B, prog, S, startT, { pad:0.028, det:10, ext:true, bass:0.18 });
+    bass(freq('B', 1), 128*S, 0.1, startT); bass(freq('B', 1), 128*S, 0.1, startT + 128*S);
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S;
+      [0, 16].forEach(function(s){ _mzKick(b + s*S, 0.12, 80); _mzKick(b + s*S + 0.3, 0.07, 70); });
+      shimmer(_mzF(sc, B*4, r + 4), 32*S, 0.012, b);
+      if(i % 2 === 0) _mzSwell(320, 64*S, 0.028, b, 0.6);
+    });
+    const mel = [
+      [0,4,12],[12,3,4],[16,2,8],[24,0,8],
+      [32,2,8],[40,4,4],[44,5,4],[48,4,16],
+      [64,6,8],[72,4,8],[80,2,8],[88,1,8],
+      [96,1,8],[104,3,4],[108,4,4],[112,3,16],
+      [128,7,12],[140,8,4],[144,7,8],[152,5,8],
+      [160,4,8],[168,2,8],[176,0,16],
+      [192,6,8],[200,8,8],[208,11,12],[220,10,4],
+      [224,8,8],[232,6,8],[240,4,16],
+    ];
+    _mzMel(sc, B*4, mel, S, startT, function(f, d, v, t){ _mzBell(f, Math.max(1.5, d*1.3), v, t, 2.76); }, 0.05);
+    _mzMel(sc, B*2, mel.filter(function(e){ return e[0] >= 128; }), S, startT, lead, 0.045, 0.95);
+    return 256*S;
+  }
+
+  // ── THE GILDED XU CASINO — "High Roller": swing lounge jazz, 112 BPM. Walking bass,
+  //   ride cymbal, electric-piano comping, a vibraphone tune and the odd jackpot chime.
+  function scheduleCasino(startT){
+    const S = 60/112/2, sw = 0.34, rnd = _mzRnd(777);
+    const at = function(s){ return startT + (s + (s % 2 ? sw : 0))*S; };
+    const Q = { m7:[0,3,7,10], d7:[0,4,7,10], M7:[0,4,7,11], h7:[0,3,6,10] };
+    const CH = [[2,'m7'],[7,'d7'],[0,'M7'],[9,'d7'], [2,'m7'],[7,'d7'],[4,'h7'],[9,'d7'],
+                [5,'M7'],[10,'d7'],[4,'m7'],[9,'d7'], [2,'m7'],[7,'d7'],[0,'M7'],[9,'d7']];
+    const C2 = freq('C', 2), lowRoot = function(r){ return r >= 5 ? r - 12 : r; };
+    CH.forEach(function(ch, i){
+      const r = lowRoot(ch[0]), iv = Q[ch[1]], nr = lowRoot(CH[(i + 1) % CH.length][0]), s0 = i*16;
+      [0, iv[1], iv[2], iv[3] - 1, 12, iv[2], iv[1], nr - r + 1].forEach(function(sem, q){ const bf = C2*Math.pow(2, (r + sem)/12); bass(bf, 2*S*0.9, 0.3, at(s0 + q*2)); _mzPluck(bf*2, 2*S*0.8, 0.07, at(s0 + q*2), 'triangle', 3); });
+      iv.forEach(function(sem){ const f = freq('C', 4)*Math.pow(2, (ch[0] + sem - (ch[0] > 6 ? 12 : 0))/12);
+        [3, 6, 11].forEach(function(s){ _mzPluck(f, 0.55, 0.04, at(s0 + s), 'triangle', 3); });
+        pad(f, 16*S, 0.016, at(s0), 3); });
+      for(let q = 0; q < 8; q++){ perc(7200, 0.14, q % 2 ? 0.05 : 0.04, at(s0 + q*2)); if(q % 2) perc(7200, 0.08, 0.03, at(s0 + q*2 - 1)); if(q % 2) perc(9500, 0.03, 0.04, at(s0 + q*2)); }
+      _mzKick(at(s0), 0.12, 90); if(i % 2) perc(1500, 0.04, 0.07, at(s0 + 14));
+    });
+    _clsNotes([
+      [0,'A',4,3],[3,'C',5,1],[4,'D',5,2],[6,'F',5,4],[11,'E',5,2],[13,'D',5,3],
+      [16,'B',4,4],[20,'D',5,2],[22,'F',5,2],[24,'E',5,6],[30,'D',5,2],
+      [32,'E',5,6],[38,'G',5,2],[40,'B',5,6],[46,'A',5,2],
+      [48,'G',5,3],[51,'F',5,1],[52,'E',5,2],[54,'Cs',5,4],[58,'A',4,4],[62,'Cs',5,2],
+      [64,'D',5,3],[67,'F',5,1],[68,'A',5,4],[72,'C',6,4],[76,'A',5,4],
+      [80,'B',5,3],[83,'A',5,1],[84,'G',5,2],[86,'F',5,2],[88,'D',5,8],
+      [96,'G',5,4],[100,'As',5,4],[104,'D',6,6],[110,'C',6,2],
+      [112,'Cs',6,3],[115,'A',5,1],[116,'G',5,4],[120,'E',5,4],[124,'Cs',5,4],
+      [128,'C',5,4],[132,'E',5,2],[134,'F',5,2],[136,'A',5,6],[142,'G',5,2],
+      [144,'Gs',5,4],[148,'F',5,2],[150,'D',5,2],[152,'F',5,6],[158,'Gs',5,2],
+      [160,'G',5,6],[166,'B',5,2],[168,'D',6,8],
+      [176,'Cs',6,3],[179,'B',5,1],[180,'A',5,2],[182,'G',5,2],[184,'E',5,8],
+      [192,'F',5,3],[195,'E',5,1],[196,'D',5,2],[198,'A',4,2],[200,'C',5,6],[206,'D',5,2],
+      [208,'F',5,4],[212,'E',5,2],[214,'D',5,2],[216,'B',4,8],
+      [224,'C',5,6],[230,'E',5,2],[232,'G',5,4],[236,'B',5,4],
+      [240,'A',5,4],[244,'G',5,2],[246,'E',5,2],[248,'Cs',5,8],
+    ].map(function(e){ return [e[0] + (e[0] % 2 ? sw : 0), e[1], e[2], e[3]]; }), S, startT, function(f, d, v, t){ _mzBell(f, Math.max(0.7, d*1.8), v, t, 4); lead(f, d, v*0.5, t); }, 0.1, 0.9);
+    for(let k = 0; k < 3; k++){ const t = startT + (40 + rnd()*200)*S; [0, 4, 7, 12].forEach(function(sem, j){ _mzBell(freq('E', 6)*Math.pow(2, sem/12), 0.5, 0.016, t + j*0.07, 2); }); }
+    return 256*S;
+  }
+
+  // ── XUA — "Homeworld": F# in the Xu mode (F# G A# C C# E), 90 BPM. Two major chords a
+  //   tritone apart trade places, alien choir, a sliding voice and calls in the distance.
+  function scheduleXua(startT){
+    const S = 60/90/2, sc = _MZ.xu, B = freq('Fs', 3), rnd = _mzRnd(130);
+    const prog = [0, 3, 0, 5, 1, 3, 4, 3];
+    _mzBed(sc, B, prog, S, startT, { pad:0.026, det:12, bass:0.22, bassPat:[[0,24],[24,8,2]] });
+    for(let s = 0; s < 256; s += 3) _mzTom(startT + s*S, 70, s % 12 ? 0.07 : 0.12, 0.4);
+    for(let bar = 0; bar < 16; bar++){ const b = startT + bar*16*S; _mzKick(b, 0.2, 100); _mzKick(b + 8*S, 0.14, 100); for(let h = 2; h < 16; h += 4) perc(5000, 0.05, 0.03, b + h*S); }
+    for(let k = 0; k < 24; k++){ const t = startT + rnd()*250*S, f = 900 + rnd()*1400; _mzGlide(f, f*0.66, 0.35, 0.009, t, 'sine', 0.02); }
+    _mzSwell(260, 64*S, 0.03, startT); _mzSwell(260, 64*S, 0.03, startT + 128*S);
+    const mel = [
+      [0,6,6],[6,5,2],[8,4,8],[16,3,4],[20,4,4],[24,6,8],
+      [32,9,6],[38,8,2],[40,6,8],[48,5,4],[52,3,4],[56,1,8],
+      [64,4,6],[70,5,2],[72,6,4],[76,8,4],[80,10,8],[88,9,8],
+      [96,8,6],[102,6,2],[104,5,8],[112,3,8],[120,1,8],
+      [128,0,4],[132,1,4],[136,3,8],[144,4,4],[148,6,4],[152,7,8],
+      [160,9,8],[168,10,4],[172,9,4],[176,7,8],[184,6,8],
+      [192,5,6],[198,4,2],[200,3,8],[208,4,4],[212,6,4],[216,4,8],
+      [224,3,8],[232,1,8],[240,0,16],
+    ];
+    let prev = _mzF(sc, B*2, mel[mel.length - 1][1]);
+    mel.forEach(function(e){ const f = _mzF(sc, B*2, e[1]); _mzGlide(prev, f, e[2]*S*0.95, 0.055, startT + e[0]*S, 'sawtooth', 0.012); prev = f; });
+    return 256*S;
+  }
+
+  // ── XUA COMMAND — "Command Protocol": C harmonic minor, 120 BPM. Marching snare,
+  //   a sixteenth-note war machine bass, brass stabs and a hard heroic theme.
+  function scheduleXuaCommand(startT){
+    const S = 60/120/2, sc = _MZ.hmin, B = freq('C', 3);
+    const prog = [0, 5, 3, 4, 0, 3, 5, 4];
+    _mzBed(sc, B, prog, S, startT, { pad:0.02, det:5 });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S, f = _mzF(sc, B/2, r);
+      for(let s = 0; s < 64; s++) _mzSawBass(f*(s % 4 === 2 ? 2 : 1), S*0.45, 0.11, b + s*S/2, 380);
+      bass(_mzF(sc, B/4, r), 32*S*0.95, 0.16, b);
+      [0, 2, 4].forEach(function(k){ const cf = _mzF(sc, B*2, r + k); [0, 3, 6, 16, 19, 22].forEach(function(s){ _mzPluck(cf, 0.45, 0.026, b + s*S, 'sawtooth', 4); }); });
+    });
+    for(let bar = 0; bar < 16; bar++){
+      const b = startT + bar*16*S;
+      [0, 4, 8, 12].forEach(function(s){ _mzKick(b + s*S, 0.26, 130); });
+      [2, 6, 10, 14].forEach(function(s){ perc(1700, 0.09, 0.13, b + s*S); perc(4200, 0.05, 0.05, b + s*S); });
+      for(let s = 0; s < 16; s++) perc(1700, 0.04, 0.025, b + s*S + S/2);
+      if(bar % 4 === 3) for(let s = 16; s < 32; s++) perc(1700, 0.05, 0.03 + (s - 16)*0.007, b + s*S/2);
+    }
+    const mel = [
+      [0,4,6],[6,4,1],[7,4,1],[8,7,8],[16,6,4],[20,7,4],[24,9,8],
+      [32,9,6],[38,8,2],[40,7,8],[48,5,4],[52,7,4],[56,9,8],
+      [64,10,6],[70,9,2],[72,8,8],[80,7,4],[84,5,4],[88,3,8],
+      [96,4,6],[102,6,2],[104,8,8],[112,11,8],[120,10,4],[124,8,4],
+      [128,7,6],[134,7,1],[135,7,1],[136,11,8],[144,9,4],[148,11,4],[152,14,8],
+      [160,12,6],[166,10,2],[168,8,8],[176,10,4],[180,12,4],[184,10,8],
+      [192,9,6],[198,8,2],[200,7,8],[208,9,4],[212,8,4],[216,7,8],
+      [224,6,8],[232,4,8],[240,6,4],[244,8,4],[248,11,8],
+    ];
+    _mzMel(sc, B*2, mel, S, startT, lead, 0.085, 0.88);
+    _mzMel(sc, B*2, mel, S, startT, _mzLow, 0.03, 0.88);
+    _mzSwell(1200, 16*S, 0.04, startT + 112*S); _mzSwell(1200, 16*S, 0.04, startT + 240*S);
+    return 256*S;
+  }
+
+  // ── XUA LABORATORY — "Amalgam": G minor, 104 BPM. A detuned music box, tritone bass,
+  //   glitches on a 7-step cycle that never lines up with the bar, and things gurgling.
+  function scheduleXuaLab(startT){
+    const S = 60/104/2, sc = _MZ.min, B = freq('G', 3), rnd = _mzRnd(160);
+    const prog = [0, 0, 5, 1, 0, 3, 1, 4];
+    _mzBed(sc, B, prog, S, startT, { pad:0.02, det:14 });
+    prog.forEach(function(r, i){ const b = startT + i*32*S, f = _mzF(sc, B/4, r); bass(f, 16*S*0.92, 0.22, b); bass(f*Math.SQRT2, 8*S*0.9, 0.2, b + 16*S); bass(f, 8*S*0.9, 0.2, b + 24*S); });
+    for(let s = 0; s < 256; s++){
+      const t = startT + s*S, m = s % 7, q = s % 16;
+      if(m === 0 || m === 3 || m === 5) perc(m ? 6000 : 3000, 0.03, m ? 0.035 : 0.06, t);
+      if(q === 0 || q === 10) _mzKick(t, 0.22, 140);
+      if(q === 4 || q === 12) { perc(1500, 0.07, 0.11, t); perc(300, 0.06, 0.06, t); }
+    }
+    for(let k = 0; k < 10; k++){ const t = startT + rnd()*248*S; _mzSwell(180 + rnd()*120, 4*S, 0.045, t, 3); _mzGlide(120, 70, 0.3, 0.03, t, 'sine'); }
+    const box = function(f, d, v, t){ _mzBell(f, Math.max(0.6, d*1.4), v, t, 5.1); _mzBell(f*1.012, Math.max(0.6, d*1.4), v*0.6, t + 0.012, 5.1); };
+    _mzMel(sc, B*4, [
+      [0,4,2],[2,2,2],[4,0,2],[6,2,2],[8,4,4],[12,3,4],[16,2,2],[18,0,2],[20,-1,4],[24,0,8],
+      [32,4,2],[34,2,2],[36,0,2],[38,2,2],[40,4,4],[44,5,4],[48,4,2],[50,3,2],[52,2,4],[56,1,8],
+      [64,5,2],[66,7,2],[68,9,2],[70,7,2],[72,5,4],[76,4,4],[80,5,8],[88,2,8],
+      [96,3,4],[100,1,4],[104,-1,4],[108,1,4],[112,3,8],[120,5,8],
+      [128,4,2],[130,2,2],[132,0,2],[134,2,2],[136,4,4],[140,6,4],[144,7,8],[152,6,8],
+      [160,7,2],[162,5,2],[164,3,2],[166,5,2],[168,7,4],[172,8,4],[176,7,8],[184,5,8],
+      [192,5,4],[196,3,4],[200,1,4],[204,3,4],[208,5,4],[212,8,4],[216,7,8],
+      [224,6,4],[228,4,4],[232,6,4],[236,8,4],[240,11,4],[244,8,4],[248,6,4],[252,4,4],
+    ], S, startT, box, 0.04);
+    return 256*S;
+  }
+
+  // ── XU THRONE — "The Emperor's Court": D harmonic minor, 76 BPM. Organ and choir,
+  //   timpani, a harp at each chord and a grand processional theme.
+  function scheduleXuThrone(startT){
+    const S = 60/76/2, sc = _MZ.hmin, B = freq('D', 3);
+    const prog = [0, 5, 3, 4, 0, 2, 3, 4];
+    _mzBed(sc, B, prog, S, startT, { bass:0.24 });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S;
+      [0, 2, 4].forEach(function(k){ const f = _mzF(sc, B, r + k); pad(f, 32*S*1.03, 0.022, b, 3); pad(f*2, 32*S*1.03, 0.012, b, 3); pad(f*4, 32*S*1.03, 0.006, b, 12); });
+      pad(_mzF(sc, B/2, r), 32*S*1.03, 0.02, b, 2);
+      _mzTom(b, 73.4, 0.22, 0.9); _mzTom(b + 16*S, 55, 0.16, 0.8);
+      [8, 24].forEach(function(s){ perc(1600, 0.05, 0.04, b + s*S); });
+      if(i % 4 === 3) for(let s = 48; s < 64; s++) _mzTom(b + s*S/2, 73.4, 0.04 + (s - 48)*0.01, 0.3);
+      [0, 2, 4, 7, 9, 11, 14].forEach(function(k, j){ _mzPluck(_mzF(sc, B*2, r + k), 1.2, 0.022, b + j*0.09, 'triangle', 4); });
+    });
+    const mel = [
+      [0,0,4],[4,4,4],[8,7,12],[20,6,2],[22,7,2],[24,8,8],
+      [32,9,8],[40,7,4],[44,5,4],[48,7,8],[56,5,8],
+      [64,5,4],[68,7,4],[72,10,12],[84,9,2],[86,8,2],[88,7,8],
+      [96,6,8],[104,8,4],[108,6,4],[112,4,16],
+      [128,7,4],[132,9,4],[136,10,8],[144,11,8],[152,9,8],
+      [160,9,8],[168,11,4],[172,13,4],[176,11,8],[184,9,8],
+      [192,10,8],[200,12,4],[204,10,4],[208,8,8],[216,7,8],
+      [224,6,4],[228,8,4],[232,11,8],[240,13,4],[244,11,4],[248,6,8],
+    ];
+    _mzMel(sc, B*2, mel, S, startT, lead, 0.095, 0.92);
+    _mzMel(sc, B*2, mel, S, startT, _mzLow, 0.032, 0.92);
+    return 256*S;
+  }
+
+  // ── CHAMBER OF HIGHER TECHNOLOGY — "Higher Technology": A minor, 140 BPM. A sixteenth
+  //   sequencer that opens and closes, four-on-the-floor, glitch stutters and warp sweeps.
+  function scheduleXuaChamber(startT){
+    const S = 60/140/2, sc = _MZ.min, B = freq('A', 3), rnd = _mzRnd(170);
+    const prog = [0, 5, 2, 6, 0, 5, 3, 4], P = [0, 2, 4, 7, 4, 9, 7, 11, 7, 4, 2, 4, 7, 9, 11, 14];
+    _mzBed(sc, B, prog, S, startT, { pad:0.014, det:8 });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S;
+      for(let n = 0; n < 64; n++){ const g = i*64 + n; _mzPluck(_mzF(sc, B*2, r + P[n % 16]), 0.16, 0.02, b + n*S/2, 'sawtooth', 2 + 5*(0.5 + 0.5*Math.sin(g/128*Math.PI*2))); }
+      for(let s = 1; s < 32; s += 2) _mzSawBass(_mzF(sc, B/2, r), S*0.8, 0.13, b + s*S, 700);
+      bass(_mzF(sc, B/4, r), 32*S*0.95, 0.15, b);
+      if(i < 4) [0, 3, 6].forEach(function(s, k){ _mzBell(_mzF(sc, B*4, r + [7, 9, 11][k]), 0.5, 0.018, b + s*S, 2.01); });
+    });
+    for(let bar = 0; bar < 16; bar++){
+      const b = startT + bar*16*S;
+      for(let s = 0; s < 16; s += 2) _mzKick(b + s*S, 0.27, 160);
+      [4, 12].forEach(function(s){ perc(1800, 0.07, 0.13, b + s*S); perc(4500, 0.05, 0.07, b + s*S + 0.004); });
+      for(let s = 0; s < 16; s++) perc(9000 + rnd()*3000, 0.015, 0.012 + rnd()*0.02, b + s*S + S/2);
+      if(rnd() < 0.5){ const st = b + Math.floor(rnd()*14)*S; for(let k = 0; k < 6; k++) perc(4000 + rnd()*4000, 0.012, 0.03, st + k*S/4); }
+      if(bar % 4 === 3) _mzSweep(3000, 60, 8*S, 0.045, b + 8*S);
+    }
+    _mzSweep(60, 4000, 16*S, 0.035, startT + 112*S);
+    const mel = [
+      [128,7,4],[132,9,4],[136,11,6],[142,9,2],[144,7,8],[152,4,8],
+      [160,5,4],[164,7,4],[168,9,6],[174,11,2],[176,12,8],[184,9,8],
+      [192,10,4],[196,8,4],[200,7,6],[206,8,2],[208,10,8],[216,12,8],
+      [224,11,4],[228,13,4],[232,15,6],[238,13,2],[240,11,8],[248,8,8],
+    ];
+    let prev = _mzF(sc, B*2, 4);
+    mel.forEach(function(e){ const f = _mzF(sc, B*2, e[1]); _mzGlide(prev, f, e[2]*S*0.9, 0.05, startT + e[0]*S, 'sawtooth', 0.008); prev = f; });
+    return 256*S;
+  }
+
+  // ── THE EDEN PROTOCOL — "Eden": E minor, 108 BPM. Kalimba, hand drums, bird calls and a
+  //   breathy flute, a jungle that is a little too perfect (it beeps).
+  function scheduleEden(startT){
+    const S = 60/108/2, sc = _MZ.min, B = freq('E', 3), rnd = _mzRnd(922);
+    const prog = [0, 5, 2, 6, 0, 3, 5, 6], K = [0, 2, 4, 2, 7, 4, 2, 4, 0, 2, 4, 9, 7, 4, 2, 1];
+    _mzBed(sc, B, prog, S, startT, { pad:0.024, det:8, bass:0.22, bassPat:[[0,12],[12,4],[16,12],[28,4,2]] });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S;
+      for(let s = 0; s < 32; s++) _mzPluck(_mzF(sc, B*2, r + K[s % 16]), 0.6, 0.036, b + s*S, 'sine', 2);
+      _mzBell(_mzF(sc, B*8, r), 0.15, 0.01, b + 30*S, 1);
+    });
+    for(let bar = 0; bar < 16; bar++){
+      const b = startT + bar*16*S;
+      [0, 3, 6, 10, 12].forEach(function(s, k){ _mzTom(b + s*S, k % 2 ? 130 : 98, 0.12, 0.3); });
+      for(let s = 0; s < 16; s++) perc(7000, 0.04, s % 2 ? 0.012 : 0.022, b + s*S);
+    }
+    for(let k = 0; k < 30; k++){ const t = startT + rnd()*250*S, f = 2500 + rnd()*1500; _mzGlide(f, f*1.4, 0.08, 0.011, t, 'sine'); _mzGlide(f*1.2, f*0.9, 0.1, 0.009, t + 0.11, 'sine'); }
+    const mel = [
+      [0,4,6],[6,6,2],[8,7,8],[16,6,4],[20,4,4],[24,2,8],
+      [32,4,6],[38,5,2],[40,4,4],[44,2,4],[48,0,16],
+      [64,2,4],[68,4,4],[72,6,8],[80,7,4],[84,9,4],[88,8,8],
+      [96,8,6],[102,7,2],[104,6,8],[112,4,8],[120,6,8],
+      [128,7,6],[134,9,2],[136,11,8],[144,9,4],[148,7,4],[152,9,8],
+      [160,10,8],[168,9,4],[172,7,4],[176,5,8],[184,7,8],
+      [192,9,6],[198,7,2],[200,5,8],[208,4,4],[212,2,4],[216,4,8],
+      [224,6,8],[232,8,4],[236,6,4],[240,4,16],
+    ];
+    _mzMel(sc, B*4, mel, S, startT, function(f, d, v, t){ _mzGlide(f*0.97, f, d, v, t, 'triangle', 0.01); }, 0.07, 0.9);
+    return 256*S;
+  }
+
+  // ── THE CRIMSON SPRAWL — "Crimson Sprawl": F harmonic minor, 116 BPM. Industrial drums,
+  //   clanking metal, a grinding saw bass and a tritone siren over the city.
+  function scheduleSprawl(startT){
+    const S = 60/116/2, sc = _MZ.hmin, B = freq('F', 3);
+    const prog = [0, 5, 0, 4, 3, 5, 1, 4];
+    _mzBed(sc, B, prog, S, startT, { pad:0.022, det:10 });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S, f = _mzF(sc, B/2, r);
+      for(let s = 0; s < 32; s++) _mzSawBass(f*(s % 8 === 6 ? 2 : 1), S*0.85, 0.14, b + s*S, 600);
+      bass(_mzF(sc, B/4, r), 32*S*0.95, 0.16, b);
+    });
+    for(let bar = 0; bar < 16; bar++){
+      const b = startT + bar*16*S;
+      [0, 3, 8, 11].forEach(function(s){ _mzKick(b + s*S, 0.3, 180); perc(120, 0.1, 0.12, b + s*S); });
+      [4, 12].forEach(function(s){ perc(1800, 0.12, 0.15, b + s*S); perc(500, 0.08, 0.09, b + s*S); });
+      [7, 15].forEach(function(s){ _mzBell(freq('F', 5)*1.06, 0.2, 0.02, b + s*S, 2.71); });
+      for(let s = 0; s < 16; s += 2) perc(8500, 0.025, 0.03, b + s*S);
+    }
+    [0, 64, 128, 192].forEach(function(s){ const t = startT + s*S; _mzGlide(freq('F', 4), freq('B', 4), 8*S, 0.026, t, 'sawtooth'); _mzGlide(freq('B', 4), freq('F', 4), 8*S, 0.026, t + 8*S, 'sawtooth'); });
+    const mel = [
+      [0,0,2],[2,0,2],[4,2,2],[6,3,2],[8,4,8],[16,3,2],[18,2,2],[20,0,4],[24,-1,8],
+      [32,0,2],[34,0,2],[36,2,2],[38,3,2],[40,5,8],[48,4,4],[52,2,4],[56,0,8],
+      [64,7,4],[68,6,2],[70,7,2],[72,9,8],[80,7,4],[84,5,4],[88,4,8],
+      [96,4,4],[100,6,4],[104,8,8],[112,6,4],[116,4,4],[120,3,8],
+      [128,3,2],[130,3,2],[132,5,2],[134,7,2],[136,10,8],[144,8,4],[148,7,4],[152,5,8],
+      [160,5,4],[164,7,4],[168,9,8],[176,8,4],[180,7,4],[184,5,8],
+      [192,8,4],[196,7,4],[200,5,8],[208,3,4],[212,1,4],[216,3,8],
+      [224,6,8],[232,4,8],[240,6,4],[244,8,4],[248,11,8],
+    ];
+    _mzMel(sc, B*2, mel, S, startT, lead, 0.08, 0.85);
+    _mzMel(sc, B*2, mel, S, startT, _mzLow, 0.028, 0.85);
+    return 256*S;
+  }
+
+  // ── PERIHELION STATION — "Perihelion": F Lydian, 80 BPM. A safe, sunlit station:
+  //   warm pads, a soft plucked arpeggio, chimes and a gentle tune.
+  function schedulePerihelion(startT){
+    const S = 60/80/2, sc = _MZ.lyd, B = freq('F', 3), rnd = _mzRnd(993);
+    const prog = [0, 1, 5, 2, 0, 1, 4, 1], A = [0, 2, 4, 7, 4, 2];
+    _mzBed(sc, B, prog, S, startT, { pad:0.028, det:6, ext:true, bass:0.2, bassPat:[[0,16],[16,16]] });
+    prog.forEach(function(r, i){
+      const b = startT + i*32*S;
+      for(let s = 0; s < 32; s++) _mzPluck(_mzF(sc, B*2, r + A[s % 6]), 0.7, 0.022, b + s*S, 'sine', 2);
+      for(let s = 0; s < 32; s += 16) _mzBell(_mzF(sc, B*8, r + [0, 2, 4][Math.floor(rnd()*3)]), 1.2, 0.012, b + (s + 6)*S, 3.5);
+    });
+    for(let bar = 0; bar < 16; bar++){ const b = startT + bar*16*S; perc(60, 0.2, 0.1, b); for(let s = 0; s < 16; s += 2) perc(8000, 0.02, 0.014, b + s*S); }
+    _mzMel(sc, B*2, [
+      [0,4,8],[8,5,4],[12,4,4],[16,2,8],[24,3,8],
+      [32,3,8],[40,5,4],[44,3,4],[48,1,16],
+      [64,7,8],[72,9,4],[76,7,4],[80,5,8],[88,4,8],
+      [96,4,8],[104,6,4],[108,4,4],[112,2,16],
+      [128,7,8],[136,8,4],[140,7,4],[144,6,4],[148,4,4],[152,2,8],
+      [160,5,8],[168,6,4],[172,5,4],[176,3,8],[184,1,8],
+      [192,4,8],[200,6,4],[204,8,4],[208,11,8],[216,9,8],
+      [224,8,8],[232,6,8],[240,5,16],
+    ], S, startT, lead, 0.07, 0.9);
+    return 256*S;
+  }
+
   const TRACKS = {
     lobby:     { fn: scheduleLobby,       dur: null, vol: 0.22 },
     server_lobby:{ fn: scheduleServerLobby, dur: null, vol: 0.26 },
@@ -3585,6 +4023,19 @@ const MUSIC = (()=>{
     convergence:     { fn: scheduleConvergence,   dur: null, vol: 0.24 },   // v93.0 Phase 3 — "Apocalyptic Tech" — D minor, 95 BPM, layered sub-drone + glitch perc
     xulcan:          { fn: scheduleXulcan,        dur: null, vol: 0.20 },
     carport:         { fn: scheduleCarportClassic, dur: null, vol: 0.22 },   // a624 classic remake;   // a603 — "Skyway Protocol": high-tech synthwave / tech-house, F# minor, 126 BPM   // a353 - "Forge of the Golden Harmonic" - industrial, A phrygian, 100 BPM, half-time
+    helix_lab:       { fn: scheduleHelixLab, dur: null, vol: 0.22 },   // a1002
+    the_reach:       { fn: scheduleReach, dur: null, vol: 0.22 },   // a1002
+    arena:           { fn: scheduleArena, dur: null, vol: 0.22 },   // a1002
+    the_end:         { fn: scheduleEnd, dur: null, vol: 0.24 },   // a1002
+    casino:          { fn: scheduleCasino, dur: null, vol: 0.22 },   // a1002
+    xua:             { fn: scheduleXua, dur: null, vol: 0.22 },   // a1002
+    xua_command:     { fn: scheduleXuaCommand, dur: null, vol: 0.22 },   // a1002
+    xua_lab:         { fn: scheduleXuaLab, dur: null, vol: 0.22 },   // a1002
+    xu_throne:       { fn: scheduleXuThrone, dur: null, vol: 0.22 },   // a1002
+    xua_chamber:     { fn: scheduleXuaChamber, dur: null, vol: 0.22 },   // a1002
+    xua_preserve:    { fn: scheduleEden, dur: null, vol: 0.22 },   // a1002
+    xua_sprawl:      { fn: scheduleSprawl, dur: null, vol: 0.22 },   // a1002
+    perihelion:      { fn: schedulePerihelion, dur: null, vol: 0.22 },   // a1002
   };
 
   let tickGen = 0;
@@ -3650,7 +4101,7 @@ const MUSIC = (()=>{
   };
   return api;
 })();
-var OST_KEYS = ['lobby','server_lobby','outpost','patrol','blooming_wilds','aviacanyon','lucidwilde','sunken_sands','ashlands','fungal','frostveil','ancient','void','citadel','cemetery','necropolis','caves_of_despair','sanctuary','veiled_sanctuary','riftvale','void_citadel','wyvernwastes','dragonlair','xumen','xumen_fortress','neon_hollow','xulcan','convergence','xeron','forge','carport'];
+var OST_KEYS = ['lobby','server_lobby','outpost','patrol','blooming_wilds','aviacanyon','lucidwilde','sunken_sands','ashlands','fungal','frostveil','ancient','void','citadel','cemetery','necropolis','caves_of_despair','sanctuary','veiled_sanctuary','riftvale','void_citadel','wyvernwastes','dragonlair','xumen','xumen_fortress','neon_hollow','xulcan','convergence','xeron','forge','carport','helix_lab','the_reach','arena','the_end','casino','xua','xua_command','xua_lab','xu_throne','xua_chamber','xua_preserve','xua_sprawl','perihelion'];
 
 function switchTab(tabName){
   if(tabName !== 'soundtrack' && typeof MUSIC !== 'undefined'){ try{ MUSIC.stop(); }catch(e){} _ostNow = null; if(typeof _ostSyncUI === 'function') _ostSyncUI(); }
@@ -3722,7 +4173,19 @@ var SOUNDTRACK = [
   {z:'The Convergence',          t:'Apocalyptic Tech',           d:'Industrial apocalypse \u00b7 D minor \u00b7 95 BPM'},
   {z:'Xeron',                    t:'Xeron',                      d:'Industrial cyber \u00b7 cold & final'},
   {z:'The Forge',                t:'The Forge',                  d:'Dark industrial-tech \u00b7 D Phrygian \u00b7 128 BPM'},
-  {z:'Xu Carport',               t:'Skyway Cruise',              d:'Driving retro synth \u00b7 F\u266f minor \u00b7 118 BPM'},
+  {z:'Xu Carport',               t:'Skyway Cruise',              d:'Driving retro synth \u00b7 F\u266f minor \u00b7 118 BPM'},  {z:"Helix Laboratory", t:"Splice", d:"A double-helix arpeggio over a heartbeat and bubbling vats · C♯ minor · 96 BPM"},   // a1002
+  {z:"The Reach", t:"Machine Cathedral", d:"Clanking machine rhythm, anvil pings, slow brass theme · D minor · 100 BPM"},   // a1002
+  {z:"The Colosseum", t:"Blood and Sand", d:"War drums, a roaring crowd and a horn call · E Phrygian dominant · 132 BPM"},   // a1002
+  {z:"The End", t:"Last Light", d:"A slow lament on bells over drone and wind · B minor · 64 BPM"},   // a1002
+  {z:"The Gilded Xu Casino", t:"High Roller", d:"Swing lounge jazz with walking bass and vibraphone · 112 BPM"},   // a1002
+  {z:"Xua", t:"Homeworld", d:"An alien six-note scale and a sliding alien voice · F♯ · 90 BPM"},   // a1002
+  {z:"Xua Command", t:"Command Protocol", d:"Marching snare, war-machine bass, brass stabs · C harmonic minor · 120 BPM"},   // a1002
+  {z:"Xua Laboratory", t:"Amalgam", d:"A broken music box over off-beat glitches · G minor · 104 BPM"},   // a1002
+  {z:"Xu Throne", t:"The Emperor’s Court", d:"Organ, choir and timpani, a grand procession · D harmonic minor · 76 BPM"},   // a1002
+  {z:"Chamber of Higher Technology", t:"Higher Technology", d:"Racing sequencer, glitch stutters and warp sweeps · A minor · 140 BPM"},   // a1002
+  {z:"The Eden Protocol", t:"Eden", d:"Kalimba, hand drums, bird calls and flute · E minor · 108 BPM"},   // a1002
+  {z:"The Crimson Sprawl", t:"Crimson Sprawl", d:"Industrial drums, grinding bass and a siren · F harmonic minor · 116 BPM"},   // a1002
+  {z:"Perihelion Station", t:"Perihelion", d:"Calm and sunlit, warm pads and a soft arpeggio · F Lydian · 80 BPM"},   // a1002
 ];
 function renderSoundtrack(){
   var wrap = document.getElementById('ost-list'); if(!wrap) return;
@@ -3748,6 +4211,7 @@ function _ostSyncUI(){
     c.classList.toggle('playing', on);
     var pb = c.querySelector('.ost-play'); if(pb) pb.textContent = on ? '❚❚' : '▶';
   });
+  document.querySelectorAll('.zone-theme').forEach(function(c){ var on = (c.dataset.k === _ostNow); c.classList.toggle('playing', on); var pb = c.querySelector('.zt-play'); if(pb) pb.textContent = on ? '❚❚' : '▶'; });
 }
 function ostPlay(key){
   if(!key || typeof MUSIC === 'undefined') return;
@@ -4137,6 +4601,7 @@ renderSets();
 
 // ── ZONES ──
 var zoneSearch = '';
+var ZONE_THEME = {"helix_lab": "Splice", "the_reach": "Machine Cathedral", "arena": "Blood and Sand", "the_end": "Last Light", "casino": "High Roller", "xua": "Homeworld", "xua_command": "Command Protocol", "xua_lab": "Amalgam", "xu_throne": "The Emperor’s Court", "xua_chamber": "Higher Technology", "xua_preserve": "Eden", "xua_sprawl": "Crimson Sprawl", "perihelion": "Perihelion"};   // a1002
 function renderZones(){
   var q = zoneSearch.toLowerCase().trim();
   var grid = document.getElementById('zone-list');
@@ -4163,6 +4628,7 @@ function renderZones(){
       html += '</div>';
     }
     if(z.delves) html += '<div class="zone-boss-line" style="color:#8fb0ff">\u25c6 Delves: <span class="bn">' + escapeHtml(z.delves) + '</span></div>';
+    if(ZONE_THEME[z.id]) html += '<div class="zone-section"><div class="zone-section-lab">Zone theme</div><div class="zone-theme" data-k="' + z.id + '" role="button" tabindex="0"><span class="zt-play">▶</span> ' + escapeHtml(ZONE_THEME[z.id]) + '</div></div>';
     if(z.id === 'the_end') html += '<div class="zone-section"><div class="zone-empty-note">// endless and new every visit: creatures are made from the land you stand in, and six bosses come in turn</div></div>';
     var entries = Object.entries(z.enemyCounts);
     if(entries.length){
@@ -4192,7 +4658,8 @@ function renderZones(){
   }
   grid.innerHTML = html;
 }
-document.getElementById('zone-search').addEventListener('input', function(e){ zoneSearch = e.target.value; renderZones(); });
+document.getElementById('zone-search').addEventListener('input', function(e){ zoneSearch = e.target.value; renderZones(); if(typeof _ostSyncUI === 'function') _ostSyncUI(); });
+document.getElementById('zone-list').addEventListener('click', function(e){ var b = e.target.closest('.zone-theme'); if(b && typeof ostPlay === 'function') ostPlay(b.dataset.k); });
 renderZones();
 
 // ── RACES ──

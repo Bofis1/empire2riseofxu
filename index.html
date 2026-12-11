@@ -230,12 +230,14 @@ footer{padding:3rem 2rem;background:var(--bg);border-top:1px solid rgba(57,255,1
 
 </style>
 <style id="rox-brand">/* a968 Rise of Xu */ .hero-logo{-webkit-mask-image:none!important;mask-image:none!important;width:min(820px,94vw)!important} .ft-logo-img{box-shadow:none!important;border-radius:0!important;mix-blend-mode:normal!important;height:110px!important} .nav-logo-img{mix-blend-mode:normal!important;border-radius:4px!important} .hero-emblem{mix-blend-mode:normal!important;width:min(400px,78vw)!important} #hero{padding:84px 0 40px;box-sizing:border-box}</style>
+<style id="rox-trailer">#trailer{padding:6rem 2rem 2rem;background:var(--bg);position:relative;}.hero-btns{margin-bottom:56px;}.tr-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;}</style>
 </head>
 <body>
 <nav>
   <a href="index.html" class="nav-logo"><img src="rox_icon.png" alt="" class="nav-logo-img">RISE OF <em>XU</em></a>
   <ul class="nav-links">
     <li><a href="#play">Play</a></li>
+    <li><a href="#trailer">Trailer</a></li>
     <li><a href="#worldmap">Map</a></li>
     <li><a href="#whatsnew">What's New</a></li>
     <li><a href="mechanics.html">Mechanics</a></li>
@@ -272,11 +274,29 @@ footer{padding:3rem 2rem;background:var(--bg);border-top:1px solid rgba(57,255,1
     </div>
     <div class="hero-btns">
       <a href="https://tehbofis.itch.io/empire-2-rise-of-xu" target="_blank" class="btn-p">PLAY NOW FREE</a>
+      <a href="#trailer" class="btn-s">WATCH TRAILER</a>
     </div>
   </div>
   <div class="scroll-hint"><span>SCROLL</span><div class="scroll-arr"></div></div>
 </section>
 <div class="ticker-wrap"><div class="ticker-track" id="tt"></div></div>
+<!-- TRAILER:BEGIN -->
+<section id="trailer">
+  <div class="sec-head reveal">
+    <p class="sec-pre">Official Trailer &middot; Contains Blood and Gore</p>
+    <h2 class="sec-title">Watch the <em>Trailer</em></h2>
+    <div class="divbar"></div>
+  </div>
+  <div class="wm-wrap reveal">
+    <div class="wm-frame tr-frame">
+      <video controls preload="none" playsinline poster="img/trailer/poster.jpg?v=1211" src="img/trailer/rise_of_xu_trailer.mp4?v=1211"></video>
+      <span class="wm-corner tl"></span><span class="wm-corner tr"></span>
+      <span class="wm-corner bl"></span><span class="wm-corner br"></span>
+    </div>
+    <p class="wm-cap">Every shot is real gameplay: the zones, the bosses, the menus, the casino and the gore. <span>Sound on</span></p>
+  </div>
+</section>
+<!-- TRAILER:END -->
 <section id="worldmap">
   <div class="sec-head reveal">
     <p class="sec-pre">Two Worlds &middot; Aethon and Xua</p>
